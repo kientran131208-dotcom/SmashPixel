@@ -684,3 +684,9 @@ chỉ vì đã có prototype combat.
 - Bản source ban đầu gồm 1.371 file, đã quét mẫu token/private key và file vượt 50 MB: không phát hiện. Loại build, Unity cache, môi trường Python, công cụ cục bộ và đường dẫn asset nguồn/generated theo .gitignore hiện có.
 - Đây là bản sao source theo quy tắc ignore hiện tại; asset generated và nguồn sprite cục bộ không có trong repo, nên clone mới cần khôi phục/tạo lại asset đó để tái hiện đầy đủ game. Bản macOS/Windows vẫn lưu cục bộ trong Builds.
 - Đã kiểm tra repository là private và push thành công; không đổi gameplay.
+
+## Cấu trúc repository và quyền truy cập — 08/12/2026
+
+- Theo yêu cầu Project Owner, đưa toàn bộ file được theo dõi từ SmashPixel/ lên gốc repository GitHub; Assets, Packages, ProjectSettings, docs và README nằm trực tiếp ở gốc.
+- Thực hiện trong checkout riêng để không di chuyển dự án Unity đang mở trên máy. Không đổi nội dung source/gameplay.
+- Repository được chuyển public theo yêu cầu. Các đường dẫn build trên máy vẫn nằm trong dự án cục bộ cũ.
