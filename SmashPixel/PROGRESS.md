@@ -677,3 +677,10 @@ chỉ vì đã có prototype combat.
 - Thêm entry point `MacPlayerBuilder.Build` và hướng dẫn `docs/MACOS_BUILD.md`. Không có Developer ID/notarization.
 - Windows: build Release Mono x86_64 thành công bằng Unity 6000.3.30f1; BuildReport 382.861.944 byte. Module tải từ Unity, xác minh MD5 theo release API và chữ ký Installer của Unity Technologies SF. Thêm entry point `WindowsPlayerBuilder.Build`, hướng dẫn `docs/WINDOWS_BUILD.md`.
 - Gói `Builds/Windows/SmashPixel-Windows.zip`: 61.278.341 byte, 192 file, kiểm tra CRC toàn ZIP PASS; loại thư mục BurstDebugInformation_DoNotShip khỏi gói. Kiểm tra EXE và UnityPlayer.dll đều PE x86_64, đủ scene, runtime assembly và Mono DLL. Log tại `Artifacts/Unity/WindowsBuild.log`; SHA256 bên cạnh ZIP. Chưa chạy gameplay trên Windows vì máy hiện tại là macOS.
+
+## Sao lưu source lên GitHub — 08/12/2026
+
+- Tạo repository private `kientran131208-dotcom/SmashPixel`, đẩy source lên nhánh `codex/github-backup` và cấu hình origin/upstream.
+- Bản source ban đầu gồm 1.371 file, đã quét mẫu token/private key và file vượt 50 MB: không phát hiện. Loại build, Unity cache, môi trường Python, công cụ cục bộ và đường dẫn asset nguồn/generated theo .gitignore hiện có.
+- Đây là bản sao source theo quy tắc ignore hiện tại; asset generated và nguồn sprite cục bộ không có trong repo, nên clone mới cần khôi phục/tạo lại asset đó để tái hiện đầy đủ game. Bản macOS/Windows vẫn lưu cục bộ trong Builds.
+- Đã kiểm tra repository là private và push thành công; không đổi gameplay.
