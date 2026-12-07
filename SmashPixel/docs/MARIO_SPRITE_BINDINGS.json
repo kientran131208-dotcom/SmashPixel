@@ -1,0 +1,436 @@
+{
+  "native_groups": 86,
+  "native_frames": 855,
+  "bindings": [
+    {
+      "clip": "a",
+      "frames": 32,
+      "assignment": "jab 1/2/3 split, three attack presses"
+    },
+    {
+      "clip": "ab",
+      "frames": 14,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "af",
+      "frames": 18,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "an",
+      "frames": 13,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "au",
+      "frames": 11,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "b",
+      "frames": 15,
+      "assignment": "neutral special casting on floor/in air, Fireball"
+    },
+    {
+      "clip": "ba",
+      "frames": 15,
+      "assignment": "neutral special casting on floor/in air, Fireball"
+    },
+    {
+      "clip": "bd",
+      "frames": 24,
+      "assignment": "Star Spin and orbiting Luma effect"
+    },
+    {
+      "clip": "bs",
+      "frames": 12,
+      "assignment": "Cape on floor/in air, projectile reflect and reverse"
+    },
+    {
+      "clip": "bsa",
+      "frames": 12,
+      "assignment": "Cape on floor/in air, projectile reflect and reverse"
+    },
+    {
+      "clip": "bu",
+      "frames": 12,
+      "assignment": "Super Jump Punch, existing carry recovery rule"
+    },
+    {
+      "clip": "bua",
+      "frames": 11,
+      "assignment": "Super Jump Punch, existing carry recovery rule"
+    },
+    {
+      "clip": "c",
+      "frames": 5,
+      "assignment": "crouching pose on floor, hold down"
+    },
+    {
+      "clip": "da",
+      "frames": 7,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "dair",
+      "frames": 15,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "dm",
+      "frames": 1,
+      "assignment": "context status adapter: frozen/helpless/KO/downed/landing/sleep; triggered by owning status system, gallery available"
+    },
+    {
+      "clip": "dr",
+      "frames": 5,
+      "assignment": "shield, ground roll, spot dodge and shield break"
+    },
+    {
+      "clip": "ds",
+      "frames": 8,
+      "assignment": "air dodge once per jump; contextual downed pose adapter"
+    },
+    {
+      "clip": "dshgrab",
+      "frames": 8,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "dz",
+      "frames": 12,
+      "assignment": "shield, ground roll, spot dodge and shield break"
+    },
+    {
+      "clip": "edgelean",
+      "frames": 20,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "en",
+      "frames": 15,
+      "assignment": "entrance and Warp Pipe front/back effects"
+    },
+    {
+      "clip": "f",
+      "frames": 4,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "flying",
+      "frames": 8,
+      "assignment": "hitstun hurt / launch / tumble"
+    },
+    {
+      "clip": "fs",
+      "frames": 44,
+      "assignment": "Final Smash casting and Mario Finale wave"
+    },
+    {
+      "clip": "grab",
+      "frames": 7,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "grd",
+      "frames": 3,
+      "assignment": "shield, ground roll, spot dodge and shield break"
+    },
+    {
+      "clip": "gu",
+      "frames": 5,
+      "assignment": "landing tech / tech roll, downed/getup/roll/status adapter and getup attack"
+    },
+    {
+      "clip": "gua",
+      "frames": 14,
+      "assignment": "landing tech / tech roll, downed/getup/roll/status adapter and getup attack"
+    },
+    {
+      "clip": "gur",
+      "frames": 1,
+      "assignment": "landing tech / tech roll, downed/getup/roll/status adapter and getup attack"
+    },
+    {
+      "clip": "h",
+      "frames": 3,
+      "assignment": "hitstun hurt / launch / tumble"
+    },
+    {
+      "clip": "hb",
+      "frames": 1,
+      "assignment": "context status adapter: frozen/helpless/KO/downed/landing/sleep; triggered by owning status system, gallery available"
+    },
+    {
+      "clip": "idle",
+      "frames": 16,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "ir",
+      "frames": 15,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "isr",
+      "frames": 1,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "ist",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "isw",
+      "frames": 8,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itb",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itba",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itd",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itda",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itempick",
+      "frames": 3,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itf",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itfa",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itu",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "itua",
+      "frames": 5,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "j",
+      "frames": 7,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "jj",
+      "frames": 12,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "ko",
+      "frames": 3,
+      "assignment": "context status adapter: frozen/helpless/KO/downed/landing/sleep; triggered by owning status system, gallery available"
+    },
+    {
+      "clip": "l",
+      "frames": 5,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "la",
+      "frames": 16,
+      "assignment": "automatic ledge hang, climb, roll and attack (la alternate legacy clip in gallery)"
+    },
+    {
+      "clip": "lc",
+      "frames": 13,
+      "assignment": "automatic ledge hang, climb, roll and attack (la alternate legacy clip in gallery)"
+    },
+    {
+      "clip": "ledgeatk",
+      "frames": 10,
+      "assignment": "automatic ledge hang, climb, roll and attack (la alternate legacy clip in gallery)"
+    },
+    {
+      "clip": "lh",
+      "frames": 1,
+      "assignment": "automatic ledge hang, climb, roll and attack (la alternate legacy clip in gallery)"
+    },
+    {
+      "clip": "lr",
+      "frames": 22,
+      "assignment": "automatic ledge hang, climb, roll and attack (la alternate legacy clip in gallery)"
+    },
+    {
+      "clip": "ls",
+      "frames": 7,
+      "assignment": "context status adapter: frozen/helpless/KO/downed/landing/sleep; triggered by owning status system, gallery available"
+    },
+    {
+      "clip": "luma",
+      "frames": 3,
+      "assignment": "Star Spin and orbiting Luma effect"
+    },
+    {
+      "clip": "pipeb",
+      "frames": 6,
+      "assignment": "entrance and Warp Pipe front/back effects"
+    },
+    {
+      "clip": "pipef",
+      "frames": 6,
+      "assignment": "entrance and Warp Pipe front/back effects"
+    },
+    {
+      "clip": "pummel",
+      "frames": 7,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "r",
+      "frames": 8,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "ra",
+      "frames": 7,
+      "assignment": "item animation adapters, item pickup/shoot/attack/throw directions on floor/in air; world item system not present"
+    },
+    {
+      "clip": "rs",
+      "frames": 5,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "rt",
+      "frames": 7,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "sd",
+      "frames": 15,
+      "assignment": "shield, ground roll, spot dodge and shield break"
+    },
+    {
+      "clip": "sf",
+      "frames": 12,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "sl",
+      "frames": 7,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "sleep",
+      "frames": 24,
+      "assignment": "context status adapter: frozen/helpless/KO/downed/landing/sleep; triggered by owning status system, gallery available"
+    },
+    {
+      "clip": "su",
+      "frames": 11,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "tauntd",
+      "frames": 15,
+      "assignment": "taunts three directions; idle gesture contextual adapter (standing remains still)"
+    },
+    {
+      "clip": "taunts",
+      "frames": 12,
+      "assignment": "taunts three directions; idle gesture contextual adapter (standing remains still)"
+    },
+    {
+      "clip": "tauntu",
+      "frames": 3,
+      "assignment": "taunts three directions; idle gesture contextual adapter (standing remains still)"
+    },
+    {
+      "clip": "tcr",
+      "frames": 11,
+      "assignment": "landing tech / tech roll, downed/getup/roll/status adapter and getup attack"
+    },
+    {
+      "clip": "td",
+      "frames": 10,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "techg",
+      "frames": 4,
+      "assignment": "landing tech / tech roll, downed/getup/roll/status adapter and getup attack"
+    },
+    {
+      "clip": "tf",
+      "frames": 8,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "thb",
+      "frames": 16,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "thd",
+      "frames": 16,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "thf",
+      "frames": 9,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "thu",
+      "frames": 10,
+      "assignment": "grab/dash grab, hold, 1% pummel and directional throws"
+    },
+    {
+      "clip": "tu",
+      "frames": 10,
+      "assignment": "directional ground/air melee, smash hold/release; ab also air dodge; dair landing hit"
+    },
+    {
+      "clip": "tumble",
+      "frames": 1,
+      "assignment": "hitstun hurt / launch / tumble"
+    },
+    {
+      "clip": "w",
+      "frames": 10,
+      "assignment": "standing, walk/run, jump/double jump/fall, land, start/skid and edge stance"
+    },
+    {
+      "clip": "wait1_",
+      "frames": 15,
+      "assignment": "taunts three directions; idle gesture contextual adapter (standing remains still)"
+    },
+    {
+      "clip": "win",
+      "frames": 3,
+      "assignment": "results win/lose"
+    },
+    {
+      "clip": "wn",
+      "frames": 25,
+      "assignment": "results win/lose"
+    }
+  ]
+}

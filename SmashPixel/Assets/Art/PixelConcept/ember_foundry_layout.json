@@ -1,0 +1,9 @@
+{
+  "width": 480,
+  "height": 270,
+  "pixelsPerUnit": 48,
+  "groundRow": 182,
+  "platforms": [
+    { "id": "Main", "left": 39, "right": 441, "top": 182, "thickness": 17, "oneWay": false }
+  ]
+}

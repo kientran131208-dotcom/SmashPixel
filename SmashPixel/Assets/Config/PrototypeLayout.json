@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "platforms": [
+    {"id": "Main", "x": 0, "top": 0, "width": 9, "height": 0.55, "depth": 2, "one_way": false},
+    {"id": "Left", "x": -2.1, "top": 1.7, "width": 2.1, "height": 0.18, "depth": 1, "one_way": true},
+    {"id": "Right", "x": 2.1, "top": 1.7, "width": 2.1, "height": 0.18, "depth": 1, "one_way": true},
+    {"id": "Top", "x": 0, "top": 3.0, "width": 2.1, "height": 0.18, "depth": 1, "one_way": true}
+  ],
+  "spawns": [
+    {"id": "striker", "x": -1.5, "y": 0.04},
+    {"id": "sentinel", "x": 1.5, "y": 0.04}
+  ]
+}

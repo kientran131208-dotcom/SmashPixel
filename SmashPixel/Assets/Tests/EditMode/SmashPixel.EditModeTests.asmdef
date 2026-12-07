@@ -1,0 +1,6 @@
+{
+  "name": "SmashPixel.EditModeTests",
+  "references": ["SmashPixel.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

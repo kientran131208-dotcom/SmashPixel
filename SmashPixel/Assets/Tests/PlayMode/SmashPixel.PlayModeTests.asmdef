@@ -1,0 +1,11 @@
+{
+  "name": "SmashPixel.PlayModeTests",
+  "references": [
+    "SmashPixel.Runtime",
+    "Unity.ML-Agents",
+    "Unity.InputSystem"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

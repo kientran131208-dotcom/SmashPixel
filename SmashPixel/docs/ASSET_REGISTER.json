@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-06",
+  "research_status": "phase03_cc0_prototype_sources_verified",
+  "references": [
+    {
+      "id": "mario_reference",
+      "path": "References/Mario_Pixel_Reference.png",
+      "source": "project_owner_attachment",
+      "use": "visual_reference",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "link_reference",
+      "path": "References/Link_Pixel_Reference.png",
+      "source": "project_owner_attachment",
+      "use": "visual_reference",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "battlefield_reference",
+      "path": "References/Battlefield_Reference.png",
+      "source": "project_owner_attachment",
+      "use": "visual_reference",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "menu_title_user_reference",
+      "path": "Assets/Art/Generated/MenuReferences/TitleScreen.png",
+      "source": "project_owner_attachment_2026-12-06",
+      "use": "local_title_screen_background",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "menu_character_select_user_reference",
+      "path": "Assets/Art/Generated/MenuReferences/CharacterSelect.png",
+      "source": "project_owner_attachment_2026-12-06",
+      "use": "local_menu_header_and_layout_reference",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "ultimate_logo_hd",
+      "path": "Assets/Art/Generated/MenuReferences/UltimateLogoHD.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Super_Smash_Bros._Ultimate_logo.svg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Super_Smash_Bros._Ultimate_logo.svg/3840px-Super_Smash_Bros._Ultimate_logo.svg.png",
+      "use": "high_resolution_title_logo_local_prototype",
+      "dimensions": [
+        3840,
+        1500
+      ],
+      "license_note": "Wikimedia lists PD-textlogo; trademark restrictions separately noted on source page."
+    },
+    {
+      "id": "link_aerial_kick_video",
+      "path": "Assets/Art/Generated/LinkAerialKick/animation.json",
+      "source": "project_owner_video: /Users/macbook/Movies/2026-12-06 20-26-36.mov",
+      "use": "aerial_motion_reference_6.7s_to_7.1s",
+      "character_pixels": "original Link.sprite3 costume parts, articulated in LinkCostumeAerial.Rig.Kick",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "ssf2_link_original_model",
+      "path": "Assets/Art/Generated/LinkSSF2",
+      "source": "https://en.gameslol.net/data/SSF2/1401/data/DAT370.ssf",
+      "game_page": "https://en.gameslol.net/super-smash-flash-2-275.html",
+      "creator": "McLeodGaming / SSF2 team; Link character Nintendo",
+      "palette_source": "DAT67.ssf costume_data.link[3], default green",
+      "native_frame_archive": "References/SSF2LinkOriginalFrames.zip",
+      "native_frames": 1067,
+      "packed_runtime_frames": 103,
+      "use": "local prototype model, aerial and native bow/arrow projectile",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "ssf2_link_full_moves",
+      "path": "Assets/Art/Generated/LinkMoves",
+      "native_frame_archive": "References/SSF2LinkOriginalFrames.zip",
+      "source": "https://en.gameslol.net/data/SSF2/1401/data/DAT370.ssf",
+      "creator": "McLeodGaming / SSF2 team; Link character Nintendo",
+      "clips": 67,
+      "packed_frames": 905,
+      "use": "local prototype full Link moveset and presentation",
+      "redistribution_rights": "unverified",
+      "original_project_art": [
+        "boomerangprop",
+        "explosion"
+      ],
+      "runtime_clips": 76,
+      "jab_segments": {
+        "jab1": [
+          0,
+          8
+        ],
+        "jab2": [
+          9,
+          17
+        ],
+        "jab3": [
+          18,
+          25
+        ]
+      }
+    },
+    {
+      "id": "ssf2_mario_original_model",
+      "path": "Assets/Art/Generated/MarioSSF2",
+      "source": "https://en.gameslol.net/data/SSF2/1401/data/DAT357.ssf",
+      "creator": "McLeodGaming / SSF2 team; Mario character Nintendo",
+      "palette_source": "DAT67.ssf costume_data.mario[3], default red/blue",
+      "native_frame_archive": "References/SSF2MarioOriginalFrames.zip",
+      "native_frames": 855,
+      "clips": 86,
+      "packed_runtime_frames": 855,
+      "use": "local prototype full native Mario combat, movement, defense, ledge, taunts, Finale, entry and results; gated item/status pose adapters and sprite gallery",
+      "redistribution_rights": "unverified",
+      "registration": "native pixels unchanged after palette decoding; floor-align roll frames without rotation",
+      "runtime_clips": 90,
+      "mechanic_sources": [
+        "https://www.mcleodgaming.com/games/ssf2/characters/mario",
+        "https://mcleodgaming.fandom.com/wiki/Mario_(Super_Smash_Flash_2)",
+        "https://www.supersmashflash.com/play/ssf2/changelog/"
+      ],
+      "binding_map": "docs/MARIO_SPRITE_BINDINGS.json"
+    },
+    {
+      "id": "recovery_scenery_generated",
+      "path": "Assets/Art/Generated/RecoveryScenery",
+      "assets": [
+        "StormBackdrop.png",
+        "StageIsland.png"
+      ],
+      "source_reference": "Assets/Art/Generated/ExpandedStage/sheet.png",
+      "generation": "built-in image_gen",
+      "prompts": "Assets/Art/Generated/RecoveryScenery/generation.json",
+      "use": "opaque continuous storm environment, transparent foreground island; original source retained",
+      "canvas": [
+        1672,
+        941
+      ],
+      "camera": "background follows and covers current camera with 4% overscan; normal ortho size4.2"
+    }
+  ],
+  "assets": [
+    {
+      "id": "mario_ultimate",
+      "costume": "default",
+      "source_url": null,
+      "license": null,
+      "format": null,
+      "textures": "unknown",
+      "rig": "unknown",
+      "animations": "unknown",
+      "weapons": "unknown",
+      "import_status": "not_acquired",
+      "status": "reference_only",
+      "fallback": "kenney_robot"
+    },
+    {
+      "id": "link_ultimate",
+      "costume": "Hero of the Wild green per brief; variant unverified",
+      "source_url": null,
+      "license": null,
+      "format": null,
+      "textures": "unknown",
+      "rig": "unknown",
+      "animations": "unknown",
+      "weapons": "unknown",
+      "import_status": "not_acquired",
+      "status": "reference_only",
+      "fallback": "quaternius_knight"
+    },
+    {
+      "id": "battlefield_ultimate",
+      "source_url": null,
+      "license": null,
+      "format": null,
+      "textures": "unknown",
+      "background": "unknown",
+      "import_status": "not_acquired",
+      "status": "reference_only",
+      "fallback": "original_blockout_with_kenney_mesh_candidates"
+    }
+  ],
+  "generated_fixtures": [
+    {
+      "id": "striker",
+      "source": "generated_in_project_no_external_models",
+      "production_art": false,
+      "textures": "procedural cel material; no image textures",
+      "rig": "none",
+      "animation": "object-transform idle",
+      "weapons": "none",
+      "rendered_canvases": [
+        96,
+        128,
+        192
+      ],
+      "import_status": "Unity 6000.3.30f1 validated: six sheets, stable pivots, prototype scene rendered",
+      "path": "Assets/Art/Prototype/striker"
+    },
+    {
+      "id": "sentinel",
+      "source": "generated_in_project_no_external_models",
+      "production_art": false,
+      "textures": "procedural cel material; no image textures",
+      "rig": "none",
+      "animation": "object-transform idle",
+      "weapons": "geometric clearance bar",
+      "rendered_canvases": [
+        96,
+        128,
+        192
+      ],
+      "import_status": "Unity 6000.3.30f1 validated: six sheets, stable pivots, prototype scene rendered",
+      "path": "Assets/Art/Prototype/sentinel"
+    }
+  ],
+  "validated_sources": [
+    {
+      "id": "kenney_robot",
+      "path": "Tools/AssetSamples/Phase03/Kenney/character.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+      "source_file": "models/character.glb",
+      "license": "CC0-1.0",
+      "role": "fighter A rigless clip test",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Kenney/character.glb",
+      "source_revision": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+      "idle_render_manifest": "Artifacts/Phase04/review/robot/render_manifest.json",
+      "idle_validation": "blender_rgba_96_128_192_pass"
+    },
+    {
+      "id": "kenney_main_platform",
+      "path": "Tools/AssetSamples/Phase03/Kenney/platform-large.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+      "source_file": "models/platform-large.glb",
+      "license": "CC0-1.0",
+      "role": "main platform mesh candidate",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Kenney/platform-large.glb",
+      "source_revision": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0"
+    },
+    {
+      "id": "kenney_secondary_platform",
+      "path": "Tools/AssetSamples/Phase03/Kenney/platform-medium.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+      "source_file": "models/platform-medium.glb",
+      "license": "CC0-1.0",
+      "role": "secondary platform mesh candidate",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Kenney/platform-medium.glb",
+      "source_revision": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0"
+    },
+    {
+      "id": "kenney_cloud",
+      "path": "Tools/AssetSamples/Phase03/Kenney/cloud.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+      "source_file": "models/cloud.glb",
+      "license": "CC0-1.0",
+      "role": "background cloud candidate",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Kenney/cloud.glb",
+      "source_revision": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0"
+    },
+    {
+      "id": "quaternius_knight",
+      "path": "Tools/AssetSamples/Phase03/Quaternius/knight.fbx",
+      "source_url": "https://quaternius.com/packs/ultimatedanimatedcharacter",
+      "source_file": "FBX/Knight_Male.fbx",
+      "license": "CC0-1.0",
+      "role": "fighter B skeletal clip test",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Quaternius/knight.fbx",
+      "source_file_url": "https://drive.google.com/file/d/1abYhuSkUPkPYKGisRTVoYDqU6NmPlpqB/view",
+      "idle_render_manifest": "Artifacts/Phase04/review/knight/render_manifest.json",
+      "idle_validation": "blender_rgba_96_128_192_pass"
+    },
+    {
+      "id": "quaternius_sword",
+      "path": "Tools/AssetSamples/Phase03/Quaternius/sword.fbx",
+      "source_url": "https://quaternius.com/packs/medievalweapons.html",
+      "source_file": "FBX/Sword.fbx",
+      "license": "CC0-1.0",
+      "role": "separate sword prop candidate",
+      "import_status": "blender_pass",
+      "report": "docs/PHASE_03_IMPORT_REPORT.json",
+      "report_key": "Tools/AssetSamples/Phase03/Quaternius/sword.fbx",
+      "source_file_url": "https://drive.google.com/file/d/1koacN3RFCwR0VlR3RvJKclqxdd33r0XF/view",
+      "idle_render_manifest": "Artifacts/Phase04/review/knight/render_manifest.json",
+      "idle_validation": "blender_rgba_96_128_192_pass"
+    }
+  ],
+  "shared_dependencies": [
+    {
+      "path": "Tools/AssetSamples/Phase03/Kenney/Textures/colormap.png",
+      "source_revision": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+      "sha256": "106cf02e0d6dccded6d9f90c2ae6a51eb94c6301645fea159e834c44ed4708a3"
+    }
+  ],
+  "pixel_concept": {
+    "status": "static_concept_for_review",
+    "source": "project_original_pixel_art",
+    "generator": "Tools/PixelArt/draw_concept.py",
+    "fighters": [
+      "Assets/Art/PixelConcept/ember_courier.png",
+      "Assets/Art/PixelConcept/tide_warden.png"
+    ],
+    "stage_layers": [
+      "Assets/Art/PixelConcept/cascade_bg.png",
+      "Assets/Art/PixelConcept/cascade_platforms.png"
+    ],
+    "preview": "Assets/Art/PixelConcept/concept_preview.png",
+    "unity_scene_status": "pending_art_integration"
+  },
+  "reference_idle_prototypes": [
+    {
+      "id": "mario_reference_idle",
+      "source": "References/Mario_Pixel_Reference.png",
+      "sheet": "Assets/Art/Prototype/ReferenceIdle/Mario/sheet.png",
+      "metadata": "Assets/Art/Prototype/ReferenceIdle/Mario/animation.json",
+      "gif": "References/Mario_Pixel_Idle.gif",
+      "status": "local_prototype_pending_unity_scene_integration",
+      "redistribution_rights": "unverified"
+    },
+    {
+      "id": "link_reference_idle",
+      "source": "References/Link_Pixel_Reference.png",
+      "sheet": "Assets/Art/Prototype/ReferenceIdle/Link/sheet.png",
+      "metadata": "Assets/Art/Prototype/ReferenceIdle/Link/animation.json",
+      "gif": "References/Link_Pixel_Idle.gif",
+      "status": "local_prototype_pending_unity_scene_integration",
+      "redistribution_rights": "unverified"
+    }
+  ],
+  "scratch_fighter_prototypes": [
+    {
+      "id": "mario_scratch_fighter",
+      "source": "Mario.sprite3",
+      "sha256": "e737d11d06e53838f8035a73444036b7ebdd7b3d962a59ecbf0c538ff7d0e27e",
+      "costumes": 59,
+      "ready_frames": [
+        "000_MarioIdle1",
+        "001_MarioIdle2",
+        "002_MarioIdle3",
+        "003_MarioIdle4",
+        "004_MarioIdle5",
+        "005_MarioIdle6",
+        "006_MarioIdle7",
+        "007_MarioIdle8"
+      ],
+      "catalog": "Assets/Art/Generated/ScratchFighters/Mario/catalog/sheet.png",
+      "ready": "Assets/Art/Generated/ScratchFighters/Mario/ready/sheet.png",
+      "validation": "Unity sprite import and preview Play Mode",
+      "distribution_rights": "unverified"
+    },
+    {
+      "id": "link_scratch_fighter",
+      "source": "Link.sprite3",
+      "sha256": "564e473ee80dc5b9ca1db7a5f172a40c9f460054e314cecd2a7ff3475289d012",
+      "costumes": 27,
+      "ready_frames": [
+        "000_LinkStand"
+      ],
+      "catalog": "Assets/Art/Generated/ScratchFighters/Link/catalog/sheet.png",
+      "ready": "Assets/Art/Generated/ScratchFighters/Link/ready/sheet.png",
+      "validation": "Unity sprite import and preview Play Mode",
+      "distribution_rights": "unverified"
+    }
+  ],
+  "supplied_stage_preview": {
+    "asset": "Assets/Art/Generated/SuppliedStage/sheet.png",
+    "source": "project_owner_attachment",
+    "sha256": "cb2191b4c8914ca3b0e29c9f14601c43804e7821806a0b61a29362f5a221e0fa",
+    "source_rect": [
+      274,
+      110,
+      831,
+      526
+    ],
+    "scene": "Assets/Art/Generated/ScratchFighters/SuppliedStagePreview.unity",
+    "use": "local_static_stage_preview",
+    "distribution_rights": "unverified"
+  },
+  "expanded_stage_preview": {
+    "asset": "Assets/Art/Generated/ExpandedStage/sheet.png",
+    "source": "built_in_imagegen_edit_of_project_owner_attachment",
+    "source_asset": "Assets/Art/Generated/SuppliedStage/sheet.png",
+    "sha256": "cab0490fa5f80d7ec9a9ca62c0684c9dbfbab49b1267e9220785480b37c30a51",
+    "scene": "Assets/Art/Generated/ScratchFighters/ExpandedStagePreview.unity",
+    "prompt": "docs/EXPANDED_STAGE_PROMPT.txt",
+    "status": "review_candidate_center_reinterpreted_not_pixel_identical",
+    "original_image_and_scene_preserved": true,
+    "distribution_rights": "unverified"
+  },
+  "health_counter_hud": {
+    "source": "Health Counter.sprite3",
+    "source_sha256": "9228968ad9fc59a7a47ca6448af2267a268df1b0dac078cf5cc413a779327575",
+    "assets": "Assets/Art/Generated/HealthCounter",
+    "costumes": 16,
+    "extraction": "PNG byte copy; embedded PNG decoded from SVG costume 0; no Scratch blocks executed",
+    "portraits": "project_owner_attachments_unmodified",
+    "display": "exact integer damage using UV slices of source digit artwork",
+    "distribution_rights": "unverified"
+  },
+  "match_effects": {
+    "source": "project_owner_attachments",
+    "files": [
+      {
+        "path": "Assets/Art/Generated/MatchEffects/p1_results.png",
+        "sha256": "184e5b8b211d5cd152fb5a48614156f15b0c5232626214ee3f00f875c9924bac"
+      },
+      {
+        "path": "Assets/Art/Generated/MatchEffects/p2_results.png",
+        "sha256": "78ba05ad76a9d34e09fe2d04e3ec232ef1c22085ea6980e6ad7fdbcb464a671f"
+      },
+      {
+        "path": "Assets/Art/Generated/MatchEffects/ko/source.png",
+        "sha256": "27698822ff857bb16b61a9c3e06d934ca86516d1e9df56a84a6d8f78fac92b94"
+      }
+    ],
+    "processing": "source PNGs unchanged; sprite crop and shader remove pale checkerboard at runtime",
+    "results": "P1/P2 supplied results image with Scratch pixel fighter overlays",
+    "distribution_rights": "unverified"
+  },
+  "link_costume_aerial": {
+    "source": "Link.sprite3",
+    "source_sha256": "564e473ee80dc5b9ca1db7a5f172a40c9f460054e314cecd2a7ff3475289d012",
+    "sheet": "Assets/Art/Generated/LinkAerialDrawn/sheet.png",
+    "sheet_sha256": "a771ed1028ed9a35b675c3b6e5214393371875d2c7394643a2071fbd5fa433d9",
+    "clip": "Assets/Art/Generated/LinkAerialDrawn/DrawSpinSheathe.anim",
+    "authoring": "Original costume layers, articulated arm, horizontal sword projection and reconstructed rear view, baked by LinkCostumeAerial.cs",
+    "frames": 27,
+    "pixels_per_unit": 48,
+    "duration_seconds": 2.4,
+    "distribution_rights": "unverified"
+  },
+  "defense_visuals": {
+    "poses": "Existing Mario Block / Link Block costumes from owner-supplied sprite3 archives",
+    "ring": "Procedural 24-segment LineRenderer in FighterDefense.cs",
+    "material": "Assets/Materials/DefenseRing.mat",
+    "shader": "SmashPixel/SwordTrail",
+    "scene": "Assets/Art/Generated/ScratchFighters/ExpandedStagePreview.unity",
+    "distribution_rights": "unverified for source character costumes"
+  },
+  "rl_trial_policy": {
+    "asset": "Assets/AI/Models/SmashPixelRL.onnx",
+    "sha256": "f2d1043345feb6d3b3ff47ea93d68f161beb31d7bd8fc3cb35e739c939218763",
+    "source": "Local PPO + self-play in SmashPixel",
+    "run_id": "rl-smoke-002",
+    "steps": 20116,
+    "seed": 42,
+    "observation_count": 32,
+    "action_branches": [
+      3,
+      8
+    ],
+    "status": "experimental_trial_checkpoint",
+    "training_config": "Tools/Training/config/ppo-selfplay-smoke.yaml"
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "blender": "4.5.16 LTS",
+  "models": {
+    "Tools/AssetSamples/Phase03/Kenney/character.glb": {
+      "sha256": "7112f6a08400914f9da546f3e6029e947cc9eab2b4a6da5eb99776111289efb1",
+      "format": "GLB",
+      "mesh_count": 6,
+      "polygon_count": 550,
+      "bounds_xyz": [
+        [
+          -0.6,
+          -0.31125,
+          -0.0
+        ],
+        [
+          0.6,
+          0.32375,
+          1.1
+        ]
+      ],
+      "materials": [
+        "colormap"
+      ],
+      "images": [
+        {
+          "name": "colormap",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "available": true
+        }
+      ],
+      "armatures": [],
+      "actions": [
+        {
+          "name": "idle",
+          "frame_range": [
+            0.0,
+            16.0
+          ]
+        },
+        {
+          "name": "jump",
+          "frame_range": [
+            0.0,
+            12.0
+          ]
+        },
+        {
+          "name": "static",
+          "frame_range": [
+            0.0,
+            2.4000000953674316
+          ]
+        },
+        {
+          "name": "walk",
+          "frame_range": [
+            0.0,
+            10.399999618530273
+          ]
+        }
+      ]
+    },
+    "Tools/AssetSamples/Phase03/Kenney/cloud.glb": {
+      "sha256": "09c6f071d3a9ab64993248ee5c8d50debcd9c6cc4369236a01155ff7ff87f30a",
+      "format": "GLB",
+      "mesh_count": 1,
+      "polygon_count": 204,
+      "bounds_xyz": [
+        [
+          -0.5,
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.5,
+          1.0
+        ]
+      ],
+      "materials": [
+        "colormap"
+      ],
+      "images": [
+        {
+          "name": "colormap",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "available": true
+        }
+      ],
+      "armatures": [],
+      "actions": []
+    },
+    "Tools/AssetSamples/Phase03/Kenney/platform-large.glb": {
+      "sha256": "d01f4eae24c895dfe467ef71c2ea510ca6bd6d8462f319741537936eae0b3f65",
+      "format": "GLB",
+      "mesh_count": 1,
+      "polygon_count": 254,
+      "bounds_xyz": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          0.55
+        ]
+      ],
+      "materials": [
+        "colormap"
+      ],
+      "images": [
+        {
+          "name": "colormap",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "available": true
+        }
+      ],
+      "armatures": [],
+      "actions": []
+    },
+    "Tools/AssetSamples/Phase03/Kenney/platform-medium.glb": {
+      "sha256": "64f81c8bd8bf07cc450dfcb25d18eedcc122d690028cca098bcdd48b00a02e46",
+      "format": "GLB",
+      "mesh_count": 1,
+      "polygon_count": 188,
+      "bounds_xyz": [
+        [
+          -1.5,
+          -1.5,
+          0.0
+        ],
+        [
+          1.5,
+          1.5,
+          0.55
+        ]
+      ],
+      "materials": [
+        "colormap"
+      ],
+      "images": [
+        {
+          "name": "colormap",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "available": true
+        }
+      ],
+      "armatures": [],
+      "actions": []
+    },
+    "Tools/AssetSamples/Phase03/Quaternius/knight.fbx": {
+      "sha256": "fd323fbc4962a9b94ab58d303bbc92ead7228393b735a95d98a8509e33747e3f",
+      "format": "FBX",
+      "mesh_count": 1,
+      "polygon_count": 1493,
+      "bounds_xyz": [
+        [
+          -0.75233,
+          -0.70164,
+          -0.01937
+        ],
+        [
+          0.74228,
+          0.72457,
+          3.50695
+        ]
+      ],
+      "materials": [
+        "Armor",
+        "Armor_Dark",
+        "Detail",
+        "Red",
+        "Skin"
+      ],
+      "images": [],
+      "armatures": [
+        {
+          "name": "CharacterArmature",
+          "bones": 32
+        }
+      ],
+      "actions": [
+        {
+          "name": "CharacterArmature|CharacterArmature|Death",
+          "frame_range": [
+            1.0,
+            56.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Defeat",
+          "frame_range": [
+            1.0,
+            61.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Idle",
+          "frame_range": [
+            1.0,
+            101.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Jump",
+          "frame_range": [
+            1.0,
+            26.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|PickUp",
+          "frame_range": [
+            1.0,
+            31.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Punch",
+          "frame_range": [
+            1.0,
+            19.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|RecieveHit",
+          "frame_range": [
+            1.0,
+            16.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Roll",
+          "frame_range": [
+            1.0,
+            23.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Run",
+          "frame_range": [
+            1.0,
+            22.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Run_Carry",
+          "frame_range": [
+            1.0,
+            22.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Shoot_OneHanded",
+          "frame_range": [
+            1.0,
+            14.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|SitDown",
+          "frame_range": [
+            1.0,
+            24.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|StandUp",
+          "frame_range": [
+            1.0,
+            32.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|SwordSlash",
+          "frame_range": [
+            1.0,
+            26.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Victory",
+          "frame_range": [
+            1.0,
+            46.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Walk",
+          "frame_range": [
+            1.0,
+            31.0
+          ]
+        },
+        {
+          "name": "CharacterArmature|CharacterArmature|Walk_Carry",
+          "frame_range": [
+            1.0,
+            31.0
+          ]
+        }
+      ]
+    },
+    "Tools/AssetSamples/Phase03/Quaternius/sword.fbx": {
+      "sha256": "eb8e0611db727471e853cce1ee07d05a6057a665b1f2a1efc04026bc6120ca5f",
+      "format": "FBX",
+      "mesh_count": 1,
+      "polygon_count": 444,
+      "bounds_xyz": [
+        [
+          -0.5712,
+          -0.13057,
+          -0.81877
+        ],
+        [
+          0.5712,
+          0.13057,
+          4.63401
+        ]
+      ],
+      "materials": [
+        "DarkSteel",
+        "DarkWood",
+        "Gold",
+        "LightSteel",
+        "LightWood",
+        "Steel"
+      ],
+      "images": [],
+      "armatures": [],
+      "actions": []
+    }
+  }
+}

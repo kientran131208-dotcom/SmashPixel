@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-12-05",
+  "editor": "6000.3.30f1",
+  "launch_method": "macOS LaunchServices after standard Unity Hub installation",
+  "phase_validation": {
+    "editor": "6000.3.30f1",
+    "scene": "Assets/Scenes/HD2DPrototype.unity",
+    "validation_passed": true,
+    "production_art": false,
+    "validated_sprite_sheets": 6,
+    "fighter_count": 2,
+    "stage_platform_count": 4,
+    "one_way_platform_count": 3
+  },
+  "tests": {
+    "editmode": {
+      "result": "Passed",
+      "passed": 3,
+      "failed": 0,
+      "report": "Artifacts/Unity/editmode-20261205-164802.xml"
+    },
+    "playmode": {
+      "result": "Passed",
+      "passed": 2,
+      "failed": 0,
+      "report": "Artifacts/Unity/playmode-20261205-164852.xml"
+    }
+  },
+  "scene": "Assets/Scenes/HD2DPrototype.unity",
+  "screenshot": "Artifacts/Unity/HD2DPrototype.png",
+  "production_art": false,
+  "interactive_editor_status": "Unity Editor Software Terms dialog; waiting for Project Owner acceptance; no terms accepted by agent"
+}

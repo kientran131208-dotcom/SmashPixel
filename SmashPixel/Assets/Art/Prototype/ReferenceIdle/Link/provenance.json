@@ -1,0 +1,6 @@
+{
+  "source": "References/Link_Pixel_Reference.png",
+  "method": "nearest-pixel local pose deformation of supplied sprite",
+  "status": "local_prototype_distribution_rights_unverified",
+  "blade_motion": "separate rigid layer, nearest rotation around hilt"
+}

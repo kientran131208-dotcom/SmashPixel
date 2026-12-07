@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "image": "sheet.png",
+  "canvas": [
+    96,
+    96
+  ],
+  "sheet_size": [
+    384,
+    192
+  ],
+  "fps": 10,
+  "loop": true,
+  "frame_order": "lexicographic_filename",
+  "pivot_normalized_bottom_left": [
+    0.5,
+    0.125
+  ],
+  "pixels_per_unit": 48,
+  "filter_mode": "Point",
+  "compression": "Uncompressed",
+  "mipmaps": false,
+  "processing": {
+    "palette_colors": null,
+    "outline_pixels": 0,
+    "dither": false,
+    "palette_scope": "source",
+    "resized": false
+  },
+  "frames": [
+    {
+      "name": "idle_00",
+      "source": "idle_00.png",
+      "rect_top_left": {
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 0,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_01",
+      "source": "idle_01.png",
+      "rect_top_left": {
+        "x": 96,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 96,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_02",
+      "source": "idle_02.png",
+      "rect_top_left": {
+        "x": 192,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 192,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_03",
+      "source": "idle_03.png",
+      "rect_top_left": {
+        "x": 288,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 288,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_04",
+      "source": "idle_04.png",
+      "rect_top_left": {
+        "x": 0,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_05",
+      "source": "idle_05.png",
+      "rect_top_left": {
+        "x": 96,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 96,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_06",
+      "source": "idle_06.png",
+      "rect_top_left": {
+        "x": 192,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 192,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    },
+    {
+      "name": "idle_07",
+      "source": "idle_07.png",
+      "rect_top_left": {
+        "x": 288,
+        "y": 96,
+        "width": 96,
+        "height": 96
+      },
+      "rect_unity_bottom_left": {
+        "x": 288,
+        "y": 0,
+        "width": 96,
+        "height": 96
+      },
+      "duration_seconds": 0.1
+    }
+  ]
+}

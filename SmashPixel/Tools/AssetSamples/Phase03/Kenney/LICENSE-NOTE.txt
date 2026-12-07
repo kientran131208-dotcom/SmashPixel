@@ -1,0 +1,3 @@
+- Sprites and 3D Models _(CC0 licensed)_
+- Sound effects _(CC0 licensed)_
+Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)

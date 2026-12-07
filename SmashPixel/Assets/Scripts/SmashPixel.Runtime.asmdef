@@ -1,0 +1,10 @@
+{
+  "name": "SmashPixel.Runtime",
+  "rootNamespace": "SmashPixel",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.ML-Agents",
+    "Unity.InferenceEngine"
+  ],
+  "autoReferenced": true
+}

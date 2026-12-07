@@ -1,0 +1,12 @@
+{
+  "width": 480,
+  "height": 270,
+  "pixelsPerUnit": 48,
+  "groundRow": 190,
+  "platforms": [
+    { "id": "Main", "left": 66, "right": 415, "top": 190, "thickness": 14, "oneWay": false },
+    { "id": "West", "left": 112, "right": 193, "top": 139, "thickness": 14, "oneWay": true },
+    { "id": "East", "left": 287, "right": 368, "top": 139, "thickness": 14, "oneWay": true },
+    { "id": "High", "left": 240, "right": 319, "top": 100, "thickness": 14, "oneWay": true }
+  ]
+}

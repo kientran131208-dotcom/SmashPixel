@@ -1,0 +1,8 @@
+{
+  "source": "https://en.gameslol.net/data/SSF2/1401/data/DAT357.ssf",
+  "game": "Super Smash Flash 2 1.4.0.1",
+  "palette": "costume_data.mario[3] default red hat/blue overalls",
+  "source_sha256": "ced3dca38f85660ee84a536ce9049907e138c8c413f7c987b4ac00c8e7788643",
+  "use": "local prototype; source rights unverified",
+  "native_frames": 855
+}

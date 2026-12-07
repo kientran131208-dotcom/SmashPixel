@@ -1,0 +1,50 @@
+{
+  "checked_on": "2026-12-05",
+  "architecture": "arm64",
+  "install_scope": "project-local .local-tools, not committed",
+  "blender": {
+    "version": "4.5.16 LTS",
+    "url": "https://download.blender.org/release/Blender4.5/blender-4.5.16-macos-arm64.dmg",
+    "checksum_source": "https://download.blender.org/release/Blender4.5/blender-4.5.16.sha256",
+    "sha256": "c5cd40979f30033bc55ca84fccd00f2c1ddebb1d2f41618f220ef1f596d8b0f6",
+    "checksum_verified": true,
+    "codesign_verified": true,
+    "gatekeeper": "accepted; Notarized Developer ID",
+    "path": ".local-tools/Blender.app"
+  },
+  "unity_hub": {
+    "version": "4.0.2",
+    "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.2/UnityHubSetup-4.0.2-arm64.dmg",
+    "checksum_source": "Homebrew cask unity-hub metadata checked locally against the official Unity CDN download",
+    "sha256": "60d4379bf01e62e1c65886c4edc9d554254bd9a0b85c5523e937651b557ea622",
+    "checksum_verified": true,
+    "codesign_verified": true,
+    "gatekeeper": "accepted; Notarized Developer ID",
+    "path": ".local-tools/Unity Hub.app",
+    "bundled_cli": "1.0.1"
+  },
+  "unity_editor_target": {
+    "version": "6000.3.30f1",
+    "stream": "LTS",
+    "source": "Unity CLI releases --lts, verified against live official release feed",
+    "download_size_bytes": 5194653971,
+    "modules": [],
+    "install_status": "standard Unity Hub installation complete",
+    "codesign_verified": true,
+    "signing_team": "9QW8UQUTAA",
+    "gatekeeper": "Raw app-bundle assessment reports Unnotarized Developer ID; standard installation launches successfully through macOS LaunchServices",
+    "stapler": "Apple ticket not found (error 65)",
+    "executed": true,
+    "next_step": "Phase 03 asset acquisition and validation; placeholder scene ready",
+    "path": "/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app",
+    "license_active": true,
+    "runtime_validation_passed": true,
+    "security_settings_changed": false
+  },
+  "documentation": [
+    "https://docs.unity.com/en-us/hub/cli-overview",
+    "https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands",
+    "https://docs.blender.org/api/4.5/bpy.types.ShaderNodeShaderToRGB.html",
+    "https://docs.blender.org/api/4.5/bpy.types.RenderSettings.html"
+  ]
+}

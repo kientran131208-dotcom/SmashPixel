@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-05T16:51:32.691041+07:00",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "python": {
+    "available": true,
+    "version": "3.11.8",
+    "path": "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.venv/bin/python"
+  },
+  "virtualenv_active": true,
+  "pillow": {
+    "available": true,
+    "version": "12.3.0"
+  },
+  "commands": {
+    "git": {
+      "available": true,
+      "path": "/opt/homebrew/bin/git",
+      "version": "git version 2.55.0"
+    },
+    "blender": {
+      "available": true,
+      "path": "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.local-tools/Blender.app/Contents/MacOS/Blender",
+      "version": "Blender 4.5.16 LTS"
+    },
+    "unity_cli": {
+      "available": true,
+      "path": "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.local-tools/Unity Hub.app/Contents/Resources/unity",
+      "version": "1.0.1"
+    },
+    "libresprite": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "aseprite": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "Unity": {
+      "available": true,
+      "path": "/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity",
+      "version": "6000.3.30f1",
+      "runtime_verified": true
+    }
+  },
+  "mac_apps": {
+    "blender": [
+      "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.local-tools/Blender.app"
+    ],
+    "unity_hub": [
+      "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.local-tools/Unity Hub.app"
+    ],
+    "libresprite": [],
+    "aseprite": [],
+    "unity_editors": [
+      "/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app",
+      "/Users/macbook/Documents/ChatGPT/Super Smash Bros AI Project/SmashPixel/.local-tools/UnityEditors/6000.3.30f1/Unity.app"
+    ]
+  },
+  "scope": "Project-local tools, PATH and common macOS application locations; not a full disk inventory"
+}
