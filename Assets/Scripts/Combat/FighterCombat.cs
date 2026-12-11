@@ -26,7 +26,10 @@ namespace SmashPixel
         }
         public void AwardFinal(float amount) { LinkSkills?.AwardFinal(amount); MarioSkills?.AwardFinal(amount); }
         public void ConfigureSpecialPoses(Sprite[] poses) => specialFrames = poses;
+        private const float GrabEscapeSeconds = 1.1f;
         private FighterCombat captor;
+        private float grabProtectedUntil;
+        public bool GrabProtected => Time.time < grabProtectedUntil;
         private bool explosiveArrow, bowInAir;
         public LinkSkillController LinkSkills => GetComponent<LinkSkillController>();
         public bool Captured => captor != null;
@@ -48,7 +51,7 @@ namespace SmashPixel
         }
         public bool TryCapture(FighterCombat source)
         {
-            if (source == null || source == this || Captured || RoundLocked || Invulnerable || EntrancePlaying) return false;
+            if (source == null || source == this || Captured || GrabProtected || RoundLocked || Invulnerable || EntrancePlaying) return false;
             LinkSkills?.DropHeldBomb(); LinkSkills?.Cancel(); MarioSkills?.Cancel(); CancelLegacyAction(); defense?.Interrupt();
             captor = source; motor.SetAirSuspended(true); motor.ControlLocked = true;
             return true;
@@ -56,7 +59,17 @@ namespace SmashPixel
         public void ReleaseCapture(FighterCombat source)
         {
             if (captor != source) return;
-            captor = null; motor.SetAirSuspended(false); motor.Launch(Vector2.zero); motor.ControlLocked = Busy;
+            captor = null;
+            grabProtectedUntil = Time.time + GrabEscapeSeconds;
+            motor.SetAirSuspended(false); motor.Launch(Vector2.zero); motor.ControlLocked = Busy;
+        }
+        private void DetachFromCaptor()
+        {
+            var owner = captor;
+            if (owner == null) return;
+            owner.LinkSkills?.ReleaseTarget();
+            owner.MarioSkills?.ReleaseTarget();
+            ReleaseCapture(owner);
         }
         public void ApplyCapturedDamage(float amount)
         {
@@ -120,7 +133,7 @@ namespace SmashPixel
         private float bowShotAt = -100, bowChargeAtRelease, bowAutoReleaseAt;
         public const float BowDrawSeconds = .18f;
         public const float BowChargeSeconds = .9f;
-        private const float BowRecoverySeconds = .18f;
+        private const float BowRecoverySeconds = .24f;
         public bool BowCharging => bowActive && bowCharging;
         public float BowCharge => BowCharging
             ? Mathf.Clamp01((Time.time - attackStart - BowDrawSeconds) / BowChargeSeconds) : 0;
@@ -402,7 +415,7 @@ namespace SmashPixel
                 var target = shape.GetComponentInParent<FighterCombat>();
                 if (target == null || target == this || !struck.Add(target)) continue;
                 int hitDirection = attackDirection;
-                float damage = (strong || recovering) ? (CharacterIndex == 0 ? 14 : 16) :
+                float damage = recovering ? 14 : strong ? (CharacterIndex == 0 ? 14 : 16) :
                     aerial ? 11 : marioAerial ? 10 : CharacterIndex == 0 ? 7 : 9;
                 if (strong) damage *= strongPower;
                 bool landed = target.ReceiveHit(damage, hitDirection, (strong || recovering) ? 1.35f * (strong ? strongPower : 1) : 1);
@@ -471,7 +484,7 @@ namespace SmashPixel
         {
             if (RoundLocked || Invulnerable) return false;
             if (defense != null && defense.BlockHit(damage)) return false;
-            if (captor != null) { captor.LinkSkills?.ReleaseTarget(); captor.MarioSkills?.ReleaseTarget(); }
+            DetachFromCaptor();
             LinkSkills?.DropHeldBomb(); LinkSkills?.Cancel(); MarioSkills?.Cancel();
             liftedBy = null;
             ReleaseLiftedTargets();
@@ -489,7 +502,10 @@ namespace SmashPixel
             hitWentAirborne = !motor.Grounded;
             hitLandingRecorded = false; hitLandedAt = -100;
             motor.ControlLocked = true;
-            motor.Launch(reaction.Velocity(Damage, facing));
+            Vector2 launch = reaction.Velocity(Damage, facing);
+            // Link is harder to knock off the sides, while vertical launches remain unchanged.
+            if (CharacterIndex == 1 && LinkSkills != null && LinkSkills.Available) launch.x *= .89f;
+            motor.Launch(launch);
             return true;
         }
         private void LateUpdate()
@@ -546,8 +562,9 @@ namespace SmashPixel
         }
         public void StopActions()
         {
-            if (captor != null) { captor.LinkSkills?.ReleaseTarget(); captor.MarioSkills?.ReleaseTarget(); }
+            DetachFromCaptor();
             captor = null;
+            grabProtectedUntil = 0;
             LinkSkills?.ResetSkills();
             MarioSkills?.ResetSkills();
             reversedUntil = 0;

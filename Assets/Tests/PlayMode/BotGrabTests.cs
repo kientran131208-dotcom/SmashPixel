@@ -51,7 +51,15 @@ namespace SmashPixel.Tests
         private IEnumerator CatchShieldingTarget()
         {
             victim.GetComponent<FighterDefense>().SetShield(true); Assert.IsTrue(victim.GetComponent<FighterDefense>().Shielding);
-            brain.Decide(); Assert.IsTrue(Grabbing, bot.CharacterName); Assert.AreEqual(FighterAction.Grab, bot.GetComponent<FighterAgentControl>().LastDecision.Action);
+            brain.Decide();
+            if (bot.MarioSkills != null && bot.MarioSkills.Current == MarioMove.StarSpin)
+            {
+                // Star Spin can replace an ordinary grab. Put it on cooldown to exercise pummel and directional throws.
+                bot.MarioSkills.Cancel();
+                brain.Decide();
+            }
+            Assert.IsTrue(Grabbing, bot.CharacterName);
+            Assert.AreEqual(FighterAction.Grab, bot.GetComponent<FighterAgentControl>().LastDecision.Action);
             yield return new WaitForSeconds(.55f); Assert.IsTrue(Holding, bot.CharacterName); Assert.IsTrue(victim.Captured);
         }
         [UnityTest] public IEnumerator BothBotsSelectGrabWithoutShieldAndRespectRetryRangeAndInvulnerability()

@@ -690,3 +690,43 @@ chỉ vì đã có prototype combat.
 - Theo yêu cầu Project Owner, đưa toàn bộ file được theo dõi từ SmashPixel/ lên gốc repository GitHub; Assets, Packages, ProjectSettings, docs và README nằm trực tiếp ở gốc.
 - Thực hiện trong checkout riêng để không di chuyển dự án Unity đang mở trên máy. Không đổi nội dung source/gameplay.
 - Repository được chuyển public theo yêu cầu. Các đường dẫn build trên máy vẫn nằm trong dự án cục bộ cũ.
+
+## Mario Star Spin — 11/12/2026
+
+- Cho phép điều khiển ngang trên đất/trên không trong Star Spin, duy trì vận tốc ngang khi bắt đầu. Trong lúc xoay chỉ nhận hướng ngang, tránh ngồi/nhảy ngắt động tác. Khóa khi bị đánh/bắt/kết thúc trận vẫn được áp dụng.
+- Hit cuối đã dùng cùng HitReaction với neutral-air kick (base 3/1.8, growth .02/.015, stun .24). Sửa hướng hất của Star Spin theo phía mục tiêu để đối thủ đứng sau cũng bị văng ra ngoài, thay vì bị hất về cùng hướng nhìn Mario. Các hit nối giữ lực nhẹ.
+- Unity PlayMode MarioSkillsTests 10/10 PASS. Kết quả tại Artifacts/Unity/MarioStarSpinTests.xml. Chưa kiểm tra trực tiếp điều khiển ngang bằng GUI và chưa build lại các app phát hành.
+
+## Star Spin bắt và ném — 11/12/2026
+
+- Xoay trúng chuyển sang capture thật, đối thủ xoay quanh Mario với hiệu ứng Luma. Khi chưa bắt vẫn được điều khiển ngang; khi bắt khóa hướng di chuyển và dừng vận tốc ngang Mario.
+- Giữ đối thủ đến cuối motion .85s rồi thả và đánh bật theo hướng Mario. Sát thương cú ném 16%, vận tốc cơ bản (6, 3.2), tăng theo % (.04, .025), hitstun .34s. Cancel/reset/bị đánh giải phóng capture qua lifecycle hiện có.
+- Cập nhật regression StarSpin kiểm tra capture ở giữa động tác, chưa gây sát thương, cuối đòn gây 16%, thả mục tiêu và hất ngang. MarioSkillsTests 10/10 PASS, Artifacts/Unity/MarioStarSpinGrabTests.xml. App phát hành chưa build lại.
+
+## Star Spin giữ cố định — 11/12/2026
+
+- Theo yêu cầu, mục tiêu được giữ cố định phía trước Mario ở offset .65 thay vì chạy vòng tròn. Giữ tư thế captured, ném ở cuối motion. Kiểm tra diff chỉ thay đường đặt vị trí mục tiêu, giữ nguyên damage/lifecycle.
+
+## Motion choáng khi bị Star Spin giữ — 11/12/2026
+
+- Link phát lặp clip dizzy gốc khi bị Mario Star Spin capture. Các grab khác dùng caught. Thả/ném/ngắt sẽ trở về phản ứng trúng đòn theo state hiện tại. Có fallback caught khi thiếu dizzy. Kiểm tra diff, chưa kiểm chứng GUI.
+
+## Cân bằng Mario và Link — 11/12/2026
+
+- Smash ngang hai bên gây 15% ở lực cơ bản và 22,5% khi gồng đầy. Mario đánh một nhịp, Link chia thành hai hit 6% và 9%. Hai phía của down smash đều dùng lực hất độc lập. Sát thương up special là 14% cho cả hai; Mario vẫn kéo đối thủ đi lên, Link giữ cú hất trực tiếp.
+- Mario chạy trên đất nhanh hơn 8%, thu đòn tilt/dash sau 0,40 giây (Link 0,44 giây). Up air Mario 7 → 9%, cầu lửa 5 → 6%. Star Spin giữ ném 16% và motion choáng khi giữ Link. Cửa sổ bắt là 0,12–0,59 giây, tốc độ chạy lúc chưa bắt bằng 80% tốc độ cơ sở và thời gian giữa hai lần bắt đầu chiêu là 1,65 giây.
+- Link giữ tầm kiếm và mức sát thương cung. Thời gian thu động tác sau bắn cung 0,18 → 0,24 giây; mốc tái sử dụng boomerang 0,80 → 1,05 giây và rút bom 1,40 → 1,75 giây, vẫn có giới hạn một bom đang tồn tại. Ném ngang/lên sau grab giảm lực hất ở sát thương thấp và tăng dần theo phần trăm.
+- Unity PlayMode 29/29 đạt trong MarioSkillsTests, LinkSkillsTests và ca hồi sân phù hợp. Log XML tại Artifacts/Unity/MarioLinkBalanceTests.xml. Chưa đo tỷ lệ thắng bằng đấu đối kháng thực tế và chưa build lại các bản phát hành.
+
+## Cân bằng bằng bot tự đấu — 11/12/2026
+
+- Thêm benchmark PlayMode `SmashPixel.Tests.BotSelfPlayTests.UtilityMirrorSeries`. Khi đặt biến `SMASHPIXEL_SELF_PLAY_CSV` thành đường dẫn file kết quả, benchmark chạy scene MainMenu với hai Utility AI, luật ba mạng/180 giây, ba cự ly mở trận (2,5 / 4,5 / 6,5), và đổi slot theo từng cặp cùng seed. `SMASHPIXEL_SELF_PLAY_PAIRS` và `SMASHPIXEL_SELF_PLAY_SEED` điều chỉnh số cặp và seed đầu.
+- Bot Mario phản tên bằng Cape khi kịp và đôi lúc dùng Star Spin thay cho grab. Sửa lỗi tham chiếu captor bị xóa ngay giữa lúc thả mục tiêu bị projectile đánh trúng. Capsule nhận đòn giờ đi theo nhân vật khi đổi slot, kể cả sau khi nhả ngồi.
+- Hoàn tất 640 trận ở bảy loạt, gồm bản tham chiếu, tăng lực kết liễu của Link, sửa capsule, thử giảm tăng lực Star Spin, thử seed mới trước khi chỉnh độ chịu đòn, và hai mức chịu đòn của Link. Loại các phương án cho kết quả lệch hơn.
+- Giữ mức giảm 11% vận tốc bị hất ngang khi Link bản native nhận đòn, giữ nguyên vận tốc dọc. Trên 64 trận ghép seed, từ Mario 48–16 Link thành 32–32. Ở 32 trận seed riêng, Mario 13–19 Link. Tổng 96 trận của cấu hình cuối là Mario 45–51 Link, chênh quân số cuối trận trung bình −0,094 mạng theo góc nhìn Mario.
+- 7/7 bài PlayMode đạt ở cấu hình cuối, gồm benchmark, grab của bot, né đạn, Star Spin và gồng smash. Dữ liệu từng trận và XML tại Artifacts/Unity/SelfPlay/. Kết quả đo Utility AI trên sân hiện tại và chưa thay cho đấu Local giữa người chơi.
+
+## Chặn vòng lặp bắt sau ném — 11/12/2026
+
+- Áp dụng 1,1 giây chống bị bắt lại cho Mario và Link sau khi bị ném hoặc được thả. Kiểm tra ở TryCapture để áp dụng cho cả bắt thường, móc xích và Star Spin. Đòn gây sát thương vẫn có thể trúng. Reset khi bắt đầu trận hoặc hồi sinh.
+- Utility AI bỏ qua grab trong khoảng bảo vệ. Bài PlayMode bao phủ chuỗi ném lên, thử bắt lại ngay, đánh nối hợp lệ, bắt lại khi hết bảo vệ và reset trạng thái trên cả hai nhân vật. Bài này đạt sau khi chỉnh mốc đợi tính từ thời điểm thực sự bị ném. Năm bài kiểm tra grab và bot liên quan cũng đã đạt trong lượt trước.

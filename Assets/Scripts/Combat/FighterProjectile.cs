@@ -41,7 +41,7 @@ namespace SmashPixel
 
         public void ConfigureFireball(FighterCombat source, Sprite[] poses, Material material, int direction)
         {
-            Configure(source, poses, material, direction, 7, 5);
+            Configure(source, poses, material, direction, 7, 6);
             fireball = true; gravity = 7; velocity.y = -1.3f; lifetime = 1.8f;
         }
         public void ConfigureArrow(FighterCombat source, Sprite[] poses, Material material, int direction, float charge)

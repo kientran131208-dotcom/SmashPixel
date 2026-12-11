@@ -82,7 +82,7 @@ namespace SmashPixel
                 var source = templates[SelectedCharacter(slot)];
                 fighter.StopActions();
                 fighter.CopyCharacterFrom(source);
-                fighter.GetComponent<FighterMotor>().CopyTuningFrom(source.GetComponent<FighterMotor>());
+                fighter.GetComponent<FighterMotor>().CopyCharacterTuningFrom(source.GetComponent<FighterMotor>());
                 fighter.GetComponent<FighterDefense>().CopyAppearanceFrom(source.GetComponent<FighterDefense>());
                 fighter.GetComponentInChildren<FighterLocomotionSprites>().CopyAppearanceFrom(
                     source.GetComponentInChildren<FighterLocomotionSprites>(true));

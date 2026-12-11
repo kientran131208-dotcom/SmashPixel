@@ -61,6 +61,7 @@ namespace SmashPixel
             trackedProjectile = null; ThreatImpactSeconds = float.PositiveInfinity; HasUtilityScores = false;
             DecisionReason = "Chờ bắt đầu"; grabPlanned = false;
             nextDecision = Time.time + .3f;
+            nextSpecial = nextGrab = 0;
             motor.Respawned += ResetDecision;
         }
         private void OnDisable()
@@ -132,6 +133,19 @@ namespace SmashPixel
             float destination = transform.position.x + towardShot * FighterDefense.RollSpeed * FighterDefense.DodgeDuration;
             Bounds floor = stage.bounds;
             bool roomToRoll = destination >= floor.min.x + .65f && destination <= floor.max.x - .65f;
+            var mario = combat.MarioSkills;
+            if (incoming.IsArrow && impact >= .10f && impact <= .19f && mario != null && mario.Available &&
+                mario.CapeCooldownRemaining <= 0 && combat.CanStartAction)
+            {
+                ApplyDecision(new FighterDecision(0, false, false, towardShot, FighterAction.None,
+                    marioMove: MarioMove.Cape), "Tên đến gần: quật chăn phản lại");
+                if (mario.Current == MarioMove.Cape)
+                {
+                    nextDecision = Time.time + mario.MoveRemaining;
+                    trackedProjectile = null;
+                    return true;
+                }
+            }
             if (defense.CanDodge && ((roomToRoll && rollImpact <= .18f) || impact <= .16f))
             {
                 int roll = roomToRoll ? towardShot : 0;
@@ -255,7 +269,7 @@ namespace SmashPixel
             float grabRange = combat.CharacterIndex == 1 ? 1.65f : 1.1f;
             bool hasGrab = combat.CharacterIndex == 1 ? combat.LinkSkills != null && combat.LinkSkills.Available : combat.MarioSkills != null && combat.MarioSkills.Available;
             bool canGrab = hasGrab && combat.CanStartAction && motor.Grounded && opponent.GetComponent<FighterMotor>().Grounded &&
-                !opponent.Captured && !opponent.Invulnerable && !opponent.RoundLocked && !opponent.EntrancePlaying &&
+                !opponent.Captured && !opponent.GrabProtected && !opponent.Invulnerable && !opponent.RoundLocked && !opponent.EntrancePlaying &&
                 Time.time >= nextGrab && gap <= grabRange && Mathf.Abs(offset.y) < .65f;
             float grabScore = !canGrab ? -1 : opponent.GetComponent<FighterDefense>().Shielding ? 4.5f :
                 opponent.Stunned ? 3.5f : 1.9f + Random.value;
@@ -275,7 +289,7 @@ namespace SmashPixel
             LinkMove skill = LinkMove.None;
             if (combat.LinkSkills != null && combat.LinkSkills.Available)
             {
-                if (combat.LinkSkills.FinalReady && gap < 3) skill = LinkMove.Final;
+                if (combat.LinkSkills.FinalReady && !opponent.GrabProtected && gap < 3) skill = LinkMove.Final;
                 else if (action == FighterAction.Special)
                 {
                     float variety = Random.value;
@@ -290,6 +304,9 @@ namespace SmashPixel
             if (combat.MarioSkills != null && combat.MarioSkills.Available)
             {
                 if (combat.MarioSkills.FinalReady && gap < 5) marioSkill = MarioMove.Final;
+                else if (action == FighterAction.Grab && combat.CanStartAction &&
+                    combat.MarioSkills.SpinCooldownRemaining <= 0 && Random.value < .4f)
+                    marioSkill = MarioMove.StarSpin;
                 else if (action == FighterAction.Attack && !motor.Grounded && Mathf.Abs(offset.y) > .5f) marioSkill = offset.y > 0 ? MarioMove.UpAir : MarioMove.DownAir;
                 else if (action == FighterAction.Attack && motor.Grounded && Random.value < .25f) marioSkill = MarioMove.UpTilt;
                 else if (action == FighterAction.Strong) marioSkill = Random.value < .3f ? MarioMove.DownSmash : MarioMove.ForwardSmash;

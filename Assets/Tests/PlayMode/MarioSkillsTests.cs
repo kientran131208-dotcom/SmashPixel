@@ -150,7 +150,12 @@ namespace SmashPixel.Tests
         {
             Place(.6f); yield return new WaitForFixedUpdate();
             Assert.IsFalse(skills.TryMove(MarioMove.Final)); Assert.IsTrue(skills.TryMove(MarioMove.StarSpin));
-            yield return new WaitForSeconds(.95f); Assert.AreEqual(10, target.Damage); Assert.IsFalse(skills.Active);
+            yield return new WaitForSeconds(.25f);
+            Assert.IsTrue(skills.SpinHolding); Assert.IsTrue(target.Captured);
+            Assert.AreEqual(0, target.Damage, "Damage resolves on the finishing throw.");
+            yield return new WaitForSeconds(.7f);
+            Assert.AreEqual(16, target.Damage); Assert.IsFalse(skills.Active);
+            Assert.IsFalse(target.Captured); Assert.Greater(other.linearVelocity.x, 5);
             Assert.IsFalse(skills.TryMove(MarioMove.StarSpin));
             mario.ResetCombat(); target.ResetCombat(); other.position = new Vector2(2, floor + .01f); other.linearVelocity = Vector2.zero;
             skills.AwardFinal(100); Assert.IsTrue(skills.TryMove(MarioMove.Final)); Assert.AreEqual(0, skills.FinalMeter);

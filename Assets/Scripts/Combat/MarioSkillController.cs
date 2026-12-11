@@ -40,6 +40,7 @@ namespace SmashPixel
         public LinkSkillLibrary Library => combat != null ? combat.MarioArt : null;
         public bool Available => combat != null && Library != null;
         public bool Active => Available && Current != MarioMove.None;
+        public bool SpinHolding => Current == MarioMove.StarSpin && captive != null;
         public int PummelHits => pummels;
         public float HoldRemaining => Holding ? Mathf.Max(0, 2.5f - (Time.time - capturedAt)) : 0;
         public bool Holding => captive != null && (Current == MarioMove.Hold || Current == MarioMove.Pummel);
@@ -136,13 +137,14 @@ namespace SmashPixel
             string id = ClipFor(move); if (Library.Frames(id).Length == 0) return false;
             combat.CancelLegacyAction(); Current = move; clip = id; facing = Facing; began = Time.time;
             duration = IsSmash(move) ? .78f : move == MarioMove.Final ? 1.8f : move == MarioMove.StarSpin ? .85f : move == MarioMove.Taunt ? 1.2f : .44f;
+            if (move >= MarioMove.ForwardTilt && move <= MarioMove.DashAttack) duration = .40f;
             if (move == MarioMove.ForwardAir) duration = .52f;
             if (move == MarioMove.Grab) { duration = .42f; if (Mathf.Abs(motor.Velocity.x) > 3) clip = "dshgrab"; }
             if (move == MarioMove.Cape) { clip = motor.Grounded ? "bs" : "bsa"; duration = .48f; nextCape = Time.time + .65f; }
             lastJab = jabStep = queuedJabs = 0; struck.Clear(); reflected.Clear(); fired = false;
             motor.ControlLocked = true; motor.SetAirSuspended(false);
-            motor.Launch(new Vector2(move == MarioMove.DashAttack ? facing * 3.5f : 0, motor.Velocity.y));
-            if (move == MarioMove.StarSpin) { nextSpin = Time.time + 1.15f; if (!motor.Grounded && !spinLiftUsed) BoostSpin(); }
+            motor.Launch(new Vector2(move == MarioMove.StarSpin ? motor.Velocity.x : move == MarioMove.DashAttack ? facing * 3.5f : 0, motor.Velocity.y));
+            if (move == MarioMove.StarSpin) { nextSpin = Time.time + 1.65f; if (!motor.Grounded && !spinLiftUsed) BoostSpin(); }
             if (move == MarioMove.Cape && !motor.Grounded && !capeLiftUsed) { capeLiftUsed = true; motor.Launch(new Vector2(facing * 1.8f, Mathf.Max(1, motor.Velocity.y))); }
             if (move == MarioMove.Final) { FinalMeter = 0; motor.SetAirSuspended(true); }
             return true;
@@ -270,6 +272,35 @@ namespace SmashPixel
                 motor.MoveLedgeClimb(ledgeOutside, ledgeInside, elapsed / duration);
                 if (Current == MarioMove.LedgeAttack) TickMelee(elapsed);
             }
+            else if (Current == MarioMove.StarSpin)
+            {
+                if (elapsed >= .12f && elapsed < .59f && captive == null && !fired)
+                {
+                    foreach (var shape in Physics2D.OverlapBoxAll(body.position + Vector2.up * .55f, new Vector2(2, .9f), 0))
+                    {
+                        var target = shape.GetComponentInParent<FighterCombat>();
+                        if (target == null || target == combat || !target.TryCapture(combat)) continue;
+                        captive = target; capturedAt = Time.time;
+                        motor.Launch(new Vector2(0, motor.Velocity.y));
+                        MarioMoveEffect.Attach(combat, "luma", new Vector2(0, .65f), Mathf.Max(.1f, duration - elapsed));
+                        break;
+                    }
+                }
+                if (SpinHolding)
+                {
+                    motor.Launch(new Vector2(0, motor.Velocity.y));
+                    captive.GetComponent<Rigidbody2D>().MovePosition(body.position +
+                        new Vector2(facing * .65f, 0));
+                    if (elapsed >= duration)
+                    {
+                        var target = captive;
+                        ReleaseTarget(); fired = true;
+                        if (target.ReceiveHit(16, facing,
+                            new HitReaction(new Vector2(6, 3.2f), new Vector2(.04f, .025f), .34f)))
+                            AwardFinal(16);
+                    }
+                }
+            }
             else if (Current == MarioMove.Grab)
             {
                 if (!fired && elapsed >= .1f && elapsed < .23f)
@@ -359,29 +390,28 @@ namespace SmashPixel
         }
         private void TickMelee(float elapsed)
         {
-            if (!((Current >= MarioMove.ForwardTilt && Current <= MarioMove.DownAir) || Current == MarioMove.StarSpin || Current == MarioMove.GetUpAttack || Current == MarioMove.LedgeAttack)) return;
-            bool spin = Current == MarioMove.StarSpin, drill = Current == MarioMove.DownAir;
+            if (!((Current >= MarioMove.ForwardTilt && Current <= MarioMove.DownAir) || Current == MarioMove.GetUpAttack || Current == MarioMove.LedgeAttack)) return;
+            bool drill = Current == MarioMove.DownAir;
             float begin = Current == MarioMove.ForwardAir ? .22f : IsSmash(Current) ? .18f : .09f;
-            float end = spin ? .7f : drill ? .32f : IsSmash(Current) ? .4f : .24f;
+            float end = drill ? .32f : IsSmash(Current) ? .4f : .24f;
             if (elapsed < begin || elapsed >= end) return;
-            int count = spin ? 6 : drill ? 5 : Current == MarioMove.DownSmash ? 2 : 1;
+            int count = drill ? 5 : Current == MarioMove.DownSmash ? 2 : 1;
             int index = Mathf.Min(count - 1, (int)((elapsed - begin) / (end - begin) * count));
-            bool linking = index < count - 1;
+            bool linking = drill && index < count - 1;
             bool up = Current == MarioMove.UpTilt || Current == MarioMove.UpAir || Current == MarioMove.UpSmash;
             int dir = Current == MarioMove.BackAir || (Current == MarioMove.DownSmash && index == 1) ? -facing : facing;
             Vector2 center = body.position + new Vector2(up ? 0 : dir * .65f, up ? 1.15f : drill ? -.05f : .55f);
             Vector2 size = up ? new Vector2(1.1f, 1.2f) : new Vector2(1.2f, .9f);
-            if (spin || Current == MarioMove.GetUpAttack) { center = body.position + Vector2.up * .55f; size.x = 2; }
+            if (Current == MarioMove.GetUpAttack) { center = body.position + Vector2.up * .55f; size.x = 2; }
             float damage = Current == MarioMove.ForwardTilt ? 9 : Current == MarioMove.UpTilt ? 8 : Current == MarioMove.DownTilt ? 10 :
-                Current == MarioMove.DashAttack ? 9 : Current == MarioMove.UpSmash ? 15 : Current == MarioMove.ForwardSmash ? 14 : Current == MarioMove.DownSmash ? (index == 0 ? 14 : 10) :
-                Current == MarioMove.NeutralAir ? 10 : Current == MarioMove.ForwardAir ? 16 : Current == MarioMove.BackAir ? 13 : Current == MarioMove.UpAir ? 7 : drill ? 2 : spin ? (linking ? 1 : 5) : Current == MarioMove.LedgeAttack ? 6 : 8;
-            var reaction = linking ? new HitReaction(new Vector2(.4f, spin ? .5f : .1f), Vector2.zero, .18f) :
+                Current == MarioMove.DashAttack ? 9 : Current == MarioMove.UpSmash ? 15 : Current == MarioMove.ForwardSmash ? 15 : Current == MarioMove.DownSmash ? (index == 0 ? 13 : 11) :
+                Current == MarioMove.NeutralAir ? 10 : Current == MarioMove.ForwardAir ? 16 : Current == MarioMove.BackAir ? 13 : Current == MarioMove.UpAir ? 9 : drill ? 2 : Current == MarioMove.LedgeAttack ? 6 : 8;
+            var reaction = linking ? new HitReaction(new Vector2(.4f, .1f), Vector2.zero, .18f) :
                 IsSmash(Current) ? new HitReaction(up ? new Vector2(.8f, 7) : new Vector2(5, 3), new Vector2(.035f, .03f), .28f) :
                 up ? new HitReaction(new Vector2(.6f, 4.4f), new Vector2(.006f, .025f), .25f) : new HitReaction(new Vector2(3, 1.8f), new Vector2(.02f, .015f), .24f);
             if (Current == MarioMove.ForwardAir && !motor.Grounded) { reaction.baseVelocity.y = -6; reaction.growthPerPercent.y = -.02f; }
             if (IsSmash(Current)) { damage *= combat.StrongPower; reaction.baseVelocity *= combat.StrongPower; reaction.growthPerPercent *= combat.StrongPower; }
             Hit(center, size, index, damage, dir, reaction);
-            if (spin && GetComponentInChildren<MarioMoveEffect>() == null) MarioMoveEffect.Attach(combat, "luma", new Vector2(facing * .75f, .65f), .7f);
         }
         private void TryLedgeCatch()
         {

@@ -220,8 +220,8 @@ namespace SmashPixel
             combat.CancelLegacyAction();
             motor.ControlLocked = true;
             motor.Launch(new Vector2(move == LinkMove.DashAttack ? facing * 3.5f : 0, motor.Velocity.y));
-            if (move == LinkMove.Bomb) nextBomb = Time.time + 1.4f;
-            if (move == LinkMove.Boomerang) nextBoomerang = Time.time + .8f;
+            if (move == LinkMove.Bomb) nextBomb = Time.time + 1.75f;
+            if (move == LinkMove.Boomerang) nextBoomerang = Time.time + 1.05f;
             if (move == LinkMove.Final) { FinalMeter = 0; motor.SetAirSuspended(true); }
             return true;
         }
@@ -497,10 +497,13 @@ namespace SmashPixel
             }
             int direction = Current == LinkMove.BackThrow ? -facing : facing;
             ReleaseTarget();
-            if (!target.ReceiveHit(Current == LinkMove.UpThrow ? 9 : 8, direction, 1.2f)) return;
-            target.GetComponent<FighterMotor>().Launch(Current == LinkMove.UpThrow ? new Vector2(direction, 10) :
-                Current == LinkMove.DownThrow ? new Vector2(direction * 2, -6) : new Vector2(direction * 7, 5));
-            AwardFinal(8);
+            bool up = Current == LinkMove.UpThrow;
+            bool down = Current == LinkMove.DownThrow;
+            float damage = up ? 9 : 8;
+            Vector2 velocity = up ? new Vector2(1, 6.3f) : down ? new Vector2(2, -6) : new Vector2(4.4f, 2.6f);
+            Vector2 growth = up ? new Vector2(.006f, .025f) : down ? Vector2.zero : new Vector2(.03f, .02f);
+            if (target.ReceiveHit(damage, direction, new HitReaction(velocity, growth, .32f)))
+                AwardFinal(damage);
         }
         private void TickFinal(float elapsed)
         {
@@ -540,11 +543,12 @@ namespace SmashPixel
                 var target = shape.GetComponentInParent<FighterCombat>();
                 if (target == null || target == combat || !struck.Add((target, hitIndex))) continue;
                 float damage = Current == LinkMove.Jab ? 3 : Current == LinkMove.UpSmash ? 5 :
-                    Current == LinkMove.ForwardSmash || Current == LinkMove.DownSmash ? 8 :
+                    Current == LinkMove.ForwardSmash ? (hitIndex == 0 ? 6 : 9) :
+                    Current == LinkMove.DownSmash ? (hitIndex == 0 ? 11 : 10) :
                     Current == LinkMove.ForwardAir ? 5 : Current == LinkMove.BackAir ? 4 :
                     Current == LinkMove.DownAir ? 13 : Current == LinkMove.UpAir ? 11 :
                     Current == LinkMove.ZAir ? 5 : Current == LinkMove.DownTilt ? 7 : 9;
-                bool linkingHit = hitIndex < hits - 1;
+                bool linkingHit = Current != LinkMove.DownSmash && hitIndex < hits - 1;
                 bool smash = Current == LinkMove.ForwardSmash || Current == LinkMove.UpSmash || Current == LinkMove.DownSmash;
                 HitReaction reaction = linkingHit ? library.linkerHit : smash ? library.smashHit : up ? library.launcherHit : library.lightHit;
                 if (up && linkingHit) reaction.baseVelocity = new Vector2(.35f, 2.6f);
@@ -642,7 +646,15 @@ namespace SmashPixel
                 if (Current == LinkMove.Tether) UpdateTetherVisual(Time.time - began);
                 return;
             }
-            if (combat.Captured) { visual.sprite = library.Pose("caught", (Time.time * 12 % 8) / 8); return; }
+            if (combat.Captured)
+            {
+                var captor = combat.CaptureOwner;
+                bool spinHeld = captor != null && captor.MarioSkills != null && captor.MarioSkills.SpinHolding;
+                string capturedClip = spinHeld && library.Frames("dizzy").Length > 0 ? "dizzy" : "caught";
+                float progress = capturedClip == "dizzy" ? Mathf.Repeat(Time.time * 3, 1) : (Time.time * 12 % 8) / 8;
+                visual.sprite = library.Pose(capturedClip, progress);
+                return;
+            }
             if (combat.Stunned) { visual.sprite = library.Pose(combat.Damage > 80 ? (motor.Velocity.y < 0 ? "tumble" : "flying") : "hurt", Mathf.Repeat(Time.time * 3, 1)); return; }
             if (defense == null) defense = GetComponent<FighterDefense>();
             if (defense != null && defense.Active)

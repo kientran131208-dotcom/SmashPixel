@@ -65,7 +65,7 @@ namespace SmashPixel.Tests
                 Assert.IsTrue(attacker.ReleaseStrongCharge()); Assert.IsFalse(attacker.ReleaseStrongCharge());
                 Assert.AreEqual(1.5f, attacker.StrongPower, .001f);
                 yield return new WaitForSeconds(.8f);
-                Assert.AreEqual(attacker == link ? 24 : 21, victim.Damage, .01f);
+                Assert.AreEqual(22.5f, victim.Damage, .01f, "Full charge should deal the same damage for both fighters.");
                 attacker.ResetCombat(); victim.ResetCombat();
                 yield return new WaitForFixedUpdate();
                 Assert.IsTrue(attacker.TryBeginStrongCharge(Vector2.zero));
@@ -322,6 +322,34 @@ namespace SmashPixel.Tests
                 if (aim == Vector2.left) Assert.Less(other.linearVelocity.x, 0);
                 if (aim == Vector2.right) Assert.Greater(other.linearVelocity.x, 0);
                 if (aim == Vector2.up) Assert.Greater(other.linearVelocity.y, 0);
+            }
+        }
+        [UnityTest] public IEnumerator UpThrowPreventsImmediateRegrabButAllowsNormalHitsForBothFighters()
+        {
+            foreach (var attacker in new[] { target, link })
+            {
+                var victim = attacker == link ? target : link;
+                attacker.ResetCombat(); victim.ResetCombat();
+                attacker.GetComponent<Rigidbody2D>().position = new Vector2(0, floor.max.y + .01f);
+                victim.GetComponent<Rigidbody2D>().position = new Vector2(.55f, floor.max.y + .01f);
+                attacker.Face(1);
+                Physics2D.SyncTransforms();
+                yield return new WaitForFixedUpdate();
+                Assert.IsTrue(attacker == link ? link.LinkSkills.TryGrab() : attacker.MarioSkills.TryGrab());
+                yield return new WaitForSeconds(.55f);
+                Assert.IsTrue(victim.Captured, attacker.CharacterName);
+                Assert.IsTrue(attacker == link ? link.LinkSkills.TryThrow(Vector2.up) : attacker.MarioSkills.TryThrow(Vector2.up));
+                yield return new WaitForSeconds(.3f);
+                Assert.IsFalse(victim.Captured);
+                Assert.IsTrue(victim.GrabProtected);
+                Assert.IsFalse(victim.TryCapture(attacker));
+                Assert.IsTrue(victim.ReceiveHit(1, 1), "A normal follow-up should still hit during grab protection.");
+                yield return new WaitForSeconds(1.15f);
+                Assert.IsFalse(victim.GrabProtected);
+                Assert.IsTrue(victim.TryCapture(attacker), "Grab should work again after protection expires.");
+                victim.ReleaseCapture(attacker);
+                victim.ResetCombat();
+                Assert.IsFalse(victim.GrabProtected, "Protection must reset for a new stock or round.");
             }
         }
         [UnityTest] public IEnumerator PummelDoesOnePercentAndFourthHitReleasesInBothDirections()

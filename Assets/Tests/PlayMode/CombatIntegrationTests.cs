@@ -494,7 +494,7 @@ namespace SmashPixel.Tests
             attacker.ConfigureRecovery(new Sprite[5]);
             Assert.IsTrue(attacker.TryRecovery());
             yield return new WaitForSeconds(.24f);
-            Assert.AreEqual(16, target.Damage);
+            Assert.AreEqual(14, target.Damage);
             Assert.Greater(target.GetComponent<FighterMotor>().Velocity.x, 6);
             Assert.Less(target.GetComponent<FighterMotor>().Velocity.y, 6);
         }

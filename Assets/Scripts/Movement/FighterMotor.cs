@@ -80,7 +80,15 @@ namespace SmashPixel
         public void Launch(Vector2 velocity) => body.linearVelocity = velocity;
         public Vector2 Velocity => body != null ? body.linearVelocity : Vector2.zero;
 
-        public void CopyTuningFrom(FighterMotor source) => tuning = source.tuning;
+        public void CopyCharacterTuningFrom(FighterMotor source)
+        {
+            tuning = source.tuning;
+            // The inactive character template has not initialized its cached standing dimensions.
+            var capsule = source.GetComponent<CapsuleCollider2D>();
+            standingSize = capsule.size;
+            standingOffset = capsule.offset;
+            ClearCrouch();
+        }
 
         public void SetInputSource(FighterInputSource source) => inputSource = source;
 
@@ -150,15 +158,23 @@ namespace SmashPixel
             Grounded = support != null;
             if (Grounded) airJumpUsed = false;
             FighterCommand command = inputSource != null ? inputSource.ConsumeCommand() : default;
-            if (GetComponent<FighterCombat>() is FighterCombat combat && combat.ControlsReversed) command = new FighterCommand(-command.Move, command.JumpPressed, command.DropPressed, command.CrouchHeld);
-            if (ControlLocked) { ClearCrouch(); return; }
+            var fighter = GetComponent<FighterCombat>();
+            if (fighter != null && fighter.ControlsReversed)
+                command = new FighterCommand(-command.Move, command.JumpPressed, command.DropPressed, command.CrouchHeld);
+            var mario = fighter != null ? fighter.MarioSkills : null;
+            bool spinning = mario != null && mario.Active && mario.Current == MarioMove.StarSpin && !mario.SpinHolding &&
+                !fighter.RoundLocked && !fighter.Stunned && !fighter.Captured;
+            if (ControlLocked && !spinning) { ClearCrouch(); return; }
+            if (spinning) command = new FighterCommand(command.Move, false);
             Crouching = Grounded && command.CrouchHeld && !command.JumpPressed;
             Vector2 velocity = body.linearVelocity;
             float acceleration = Grounded
                 ? (command.Move == 0 ? tuning.groundBraking : tuning.groundAcceleration)
                 : tuning.airAcceleration;
-            velocity.x = Mathf.MoveTowards(velocity.x, command.Move * tuning.moveSpeed,
-                                           acceleration * Time.fixedDeltaTime);
+            float speed = tuning.moveSpeed;
+            if (spinning) speed *= .8f;
+            else if (Grounded && mario != null && mario.Available) speed *= 1.08f;
+            velocity.x = Mathf.MoveTowards(velocity.x, command.Move * speed, acceleration * Time.fixedDeltaTime);
             if (Crouching) velocity.x = 0;
             if (command.DropPressed && support != null && support.usedByEffector &&
                 support.TryGetComponent(out PlatformEffector2D effector) && effector.useOneWay)
