@@ -18,3 +18,9 @@ Assets/Art/Source/
 Tools/SpritePipeline/output/
 *.blend1
 *.blend2
+
+# UI artwork supplied through the private asset bundle.
+Assets/Resources/ArcadeTitle.png*
+Assets/Resources/ArcadeSelection.png*
+Assets/Resources/ArcadeSelectionOptions.png*
+Assets/Resources/CombatHudPortraits.png*

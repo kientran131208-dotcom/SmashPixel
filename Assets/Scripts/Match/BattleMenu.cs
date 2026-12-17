@@ -10,13 +10,11 @@ namespace SmashPixel
     [DefaultExecutionOrder(300)]
     public sealed class BattleMenu : MonoBehaviour
     {
-        [SerializeField] private Texture2D marioPortrait, linkPortrait;
-        [SerializeField] private Texture2D titleReference, selectionReference;
+        [SerializeField] private Texture2D titleReference;
         [SerializeField] private Texture2D sharpLogo;
         public void ConfigureSharpLogo(Texture2D logo) => sharpLogo = logo;
         [SerializeField] private int activeSlot;
-        public void ConfigureReferences(Texture2D title, Texture2D selection)
-        { titleReference = title; selectionReference = selection; }
+        public void ConfigureTitle(Texture2D title) => titleReference = title;
         [SerializeField] private BattleMenuPage page;
         [SerializeField] private int firstCharacter, secondCharacter = 1;
         [SerializeField] private OpponentMode selectedMode = OpponentMode.Utility;
@@ -27,16 +25,42 @@ namespace SmashPixel
         private RoundController round;
         private AIMatchModes modes;
         private MatchState state;
+        private const float TitleTransitionSeconds = .26f;
+        private static readonly Rect TitleArea = new Rect(0, 0, 1280, 720);
+        private static readonly Rect PlayArea = new Rect(530, 518, 220, 116);
+        private Texture2D arcadeTitle;
+        private Texture selectionArt, selectionOptions;
+        private Material titleEffects;
+        private RenderTexture titleFrame;
+        private float titleConfirmedAt = -1;
         public static BattleMenu Active { get; private set; }
         public bool IsOpen => page != BattleMenuPage.Battle;
         public BattleMenuPage Page => page;
         public OpponentMode SelectedMode => selectedMode;
         public int SelectedCharacter(int slot) => slot == 0 ? firstCharacter : secondCharacter;
-        public void Configure(Texture2D mario, Texture2D link) { marioPortrait = mario; linkPortrait = link; }
         private void OnEnable() => Active = this;
         private void OnDisable() { if (Active == this) Active = null; }
+        private void OnDestroy()
+        {
+            if (titleFrame != null) Destroy(titleFrame);
+            if (titleEffects != null) Destroy(titleEffects);
+            if (selectionArt is RenderTexture art) Destroy(art);
+            if (selectionOptions is RenderTexture options) Destroy(options);
+        }
         private void Start()
         {
+            arcadeTitle = Resources.Load<Texture2D>("ArcadeTitle");
+            selectionArt = Resources.Load<Texture2D>("ArcadeSelection");
+            selectionOptions = Resources.Load<Texture2D>("ArcadeSelectionOptions");
+            var shader = Resources.Load<Shader>("ArcadeTitleEffects");
+            if (arcadeTitle != null && shader != null && shader.isSupported && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                titleEffects = new Material(shader);
+                titleFrame = new RenderTexture(arcadeTitle.width, arcadeTitle.height, 0,
+                    RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear);
+                selectionArt = PrepareSelectionTexture(selectionArt);
+                selectionOptions = PrepareSelectionTexture(selectionOptions);
+            }
             round = GetComponent<RoundController>();
             modes = GetComponent<AIMatchModes>();
             state = GetComponent<MatchState>();
@@ -46,6 +70,19 @@ namespace SmashPixel
             templates = fighters.Select(f => Instantiate(f.gameObject, holder.transform).GetComponent<FighterCombat>()).ToArray();
             OpenSelection();
             page = BattleMenuPage.Title;
+        }
+        private Texture PrepareSelectionTexture(Texture source)
+        {
+            var display = new RenderTexture(source.width, source.height, 0,
+                RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear)
+            {
+                filterMode = source.filterMode,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            RenderTexture previous = RenderTexture.active;
+            Graphics.Blit(source, display, titleEffects, 1);
+            RenderTexture.active = previous;
+            return display;
         }
         public void SelectCharacter(int slot, int character)
         {
@@ -71,6 +108,7 @@ namespace SmashPixel
                 fighter.GetComponent<FighterDefense>().ExternalControl = true;
                 fighter.GetComponentInChildren<SpriteRenderer>().enabled = false;
             }
+            titleConfirmedAt = -1;
             page = BattleMenuPage.Selection;
         }
         public bool StartBattle()
@@ -102,15 +140,25 @@ namespace SmashPixel
             page = BattleMenuPage.Battle;
             return true;
         }
+        public void ConfirmTitle()
+        {
+            if (page == BattleMenuPage.Title && titleConfirmedAt < 0)
+                titleConfirmedAt = Time.unscaledTime;
+        }
+
         private void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null || !Application.isFocused) return;
             if (page == BattleMenuPage.Title)
             {
-                if (keyboard.anyKey.wasPressedThisFrame) page = BattleMenuPage.Selection;
+                if (titleConfirmedAt >= 0 && Time.unscaledTime - titleConfirmedAt >= TitleTransitionSeconds)
+                    OpenSelection();
+                else if (keyboard != null && Application.isFocused &&
+                    (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+                    ConfirmTitle();
                 return;
             }
+            if (keyboard == null || !Application.isFocused) return;
             if (keyboard.escapeKey.wasPressedThisFrame)
             {
                 if (page == BattleMenuPage.Battle) OpenSelection(); else page = BattleMenuPage.Title;
@@ -147,44 +195,13 @@ namespace SmashPixel
             style.active.textColor = Color.white;
             return GUI.Button(r, label, style);
         }
-        private void Portrait(Rect r, int character)
-        {
-            Texture2D texture = character == 0 ? marioPortrait : linkPortrait;
-            if (texture != null) GUI.DrawTexture(r, texture, ScaleMode.ScaleAndCrop);
-        }
-        private static void Outline(Rect rect, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
-        {
-            for (int x = -2; x <= 2; x += 2)
-                for (int y = -2; y <= 2; y += 2)
-                    if (x != 0 || y != 0) Label(new Rect(rect.x + x, rect.y + y, rect.width, rect.height), text, size, Color.black, anchor);
-            Label(rect, text, size, color, anchor);
-        }
-        private static void Slice(Rect area, Texture2D texture, Rect pixels)
+        private static void Slice(Rect area, Texture texture, Rect pixels)
         {
             GUI.DrawTextureWithTexCoords(area, texture, new Rect(pixels.x / texture.width,
                 1 - pixels.yMax / texture.height, pixels.width / texture.width, pixels.height / texture.height));
         }
         private static bool Hit(Rect rect) => GUI.Button(rect, GUIContent.none, GUIStyle.none);
-        private void RosterTile(int character, float x)
-        {
-            Rect box = new Rect(x, 116, 310, 230);
-            Fill(new Rect(x - 5, 111, 320, 240), Gold);
-            Portrait(box, character);
-            Fill(new Rect(x, 305, 310, 41), new Color(0, 0, 0, .82f));
-            Outline(new Rect(x + 10, 305, 290, 41), character == 0 ? "MARIO" : "LINK", 26, Color.white, TextAnchor.MiddleCenter);
-            if (Hit(box)) SelectCharacter(activeSlot, character);
-            if (firstCharacter == character)
-            {
-                Fill(new Rect(x + 9, 124, 65, 38), Red);
-                Outline(new Rect(x + 9, 124, 65, 38), "P1", 25, Color.white, TextAnchor.MiddleCenter);
-            }
-            if (secondCharacter == character)
-            {
-                Fill(new Rect(x + 231, 124, 70, 38), selectedMode == OpponentMode.Utility ? Color.gray : Blue);
-                Outline(new Rect(x + 231, 124, 70, 38), selectedMode == OpponentMode.Utility ? "CPU" : "P2", 23, Color.white, TextAnchor.MiddleCenter);
-            }
-        }
-        private void Showcase(Rect area, int character)
+        private void Showcase(Rect area, int character, bool flip)
         {
             if (templates == null || templates.Length != 2) return;
             var sprite = templates[character].GetComponentInChildren<SpriteIdlePlayer>(true).StandingPose;
@@ -193,31 +210,96 @@ namespace SmashPixel
             Rect crop = character == 0 ? (templates[character].MarioArt?.Find("idle")?.crop ?? new Rect(85, 24, 24, 38)) : new Rect(77, 24, 38, 57);
             Rect uv = new Rect((sprite.rect.x + crop.x) / sprite.texture.width,
                 (sprite.rect.y + crop.y) / sprite.texture.height, crop.width / sprite.texture.width, crop.height / sprite.texture.height);
+            if (flip)
+            {
+                uv.x += uv.width;
+                uv.width = -uv.width;
+            }
             float width = area.height * crop.width / crop.height;
             GUI.DrawTextureWithTexCoords(new Rect(area.center.x - width / 2, area.y, width, area.height), sprite.texture, uv);
         }
-        private void PlayerPanel(int slot)
+        // Coordinates are measured in the approved selection artwork's pixels.
+        private static Rect SelectionArea(float x, float y, float width, float height)
+            => new Rect(x * (1280f / 1672), y * (720f / 941), width * (1280f / 1672), height * (720f / 941));
+
+        private void SelectionOption(float x, float y, Rect source)
+            => Slice(SelectionArea(x, y, source.width, source.height), selectionOptions, source);
+
+        private void DrawSelectionPlayer(int slot)
         {
-            float x = slot == 0 ? 22 : 650;
-            int selected = SelectedCharacter(slot);
-            bool cpu = slot == 1 && selectedMode == OpponentMode.Utility;
-            Color color = slot == 0 ? Red : cpu ? new Color32(145, 145, 150, 255) : Blue;
-            Fill(new Rect(x - 6, 449, 614, 242), activeSlot == slot ? Gold : Color.white);
-            Fill(new Rect(x - 2, 453, 606, 234), Ink);
-            for (int i = 0; i < 20; i++)
-                Fill(new Rect(x + 3, 458 + i * 11, 596, 11), Color.Lerp(color * .65f, color, 1 - i / 24f));
-            Showcase(new Rect(x + 3, 467, 242, 211), selected);
-            Outline(new Rect(x + 264, 491, 325, 62), selected == 0 ? "Mario" : "Link", 49, Color.white, TextAnchor.MiddleRight);
-            Fill(new Rect(x + 257, 560, 333, 37), new Color(0, 0, 0, .3f));
-            Label(new Rect(x + 265, 560, 315, 37), cpu ? "UTILITY AI" : "PLAYER " + (slot + 1), 20, Color.white, TextAnchor.MiddleCenter);
-            if (Hit(new Rect(x + 3, 458, 596, 141))) activeSlot = slot;
-            if (Button(new Rect(x + 260, 610, 46, 48), "◀", Paper, 22)) { activeSlot = slot; SelectCharacter(slot, 1 - selected); }
-            Fill(new Rect(x + 313, 608, 222, 52), Ink);
-            Fill(new Rect(x + 317, 612, 214, 44), color);
-            Outline(new Rect(x + 317, 612, 214, 44), slot == 0 ? "P1" : cpu ? "CPU" : "P2", 31, Color.white, TextAnchor.MiddleCenter);
-            if (Hit(new Rect(x + 313, 608, 222, 52))) activeSlot = slot;
-            if (Button(new Rect(x + 544, 610, 46, 48), "▶", Paper, 22)) { activeSlot = slot; SelectCharacter(slot, 1 - selected); }
+            bool second = slot == 1;
+            int character = SelectedCharacter(slot);
+            int x = second ? 502 : 48;
+            var role = second
+                ? (selectedMode == OpponentMode.Utility ? new Rect(115, 128, 128, 50) : new Rect(245, 128, 128, 50))
+                : new Rect(0, 128, 113, 50);
+            var name = character == 0 ? new Rect(0, 182, 166, 50) : new Rect(170, 182, 123, 50);
+            float spriteHeight = character == 0 ? 304 : 325;
+            Showcase(SelectionArea(x + 35, 775 - spriteHeight, 368, spriteHeight), character, second);
+            SelectionOption(x + (second ? 64 : 56), 813, role);
+            SelectionOption(x + 282 - name.width / 2, 813, name);
+            if (activeSlot == slot) Fill(SelectionArea(x + 35, 795, 368, 5), Gold);
+
+            var card = SelectionArea(x, 388, 438, 488);
+            if (Hit(card)) activeSlot = slot;
         }
+
+        private void DrawSelection()
+        {
+            if (Event.current.type == EventType.Repaint)
+            {
+                GUI.DrawTexture(TitleArea, selectionArt, ScaleMode.StretchToFill);
+                if (selectedMode == OpponentMode.Local)
+                    SelectionOption(151, 19, new Rect(0, 0, 392, 55));
+                if (selectedInfiniteTime)
+                    SelectionOption(1268, 430, new Rect(0, 56, 337, 70));
+            }
+            DrawSelectionPlayer(0);
+            DrawSelectionPlayer(1);
+            if (Hit(SelectionArea(261, 126, 210, 216))) SelectCharacter(activeSlot, 0);
+            if (Hit(SelectionArea(477, 126, 212, 216))) SelectCharacter(activeSlot, 1);
+            if (Hit(SelectionArea(150, 15, 399, 62)))
+                SelectMode(selectedMode == OpponentMode.Utility ? OpponentMode.Local : OpponentMode.Utility);
+            if (Hit(SelectionArea(998, 416, 624, 100))) SelectInfiniteTime(!selectedInfiniteTime);
+            if (Hit(SelectionArea(981, 707, 663, 120))) StartBattle();
+            if (Hit(SelectionArea(25, 13, 111, 63))) page = BattleMenuPage.Title;
+        }
+
+        private void DrawTitle()
+        {
+            if (arcadeTitle != null)
+            {
+                if (Event.current.type == EventType.Repaint)
+                {
+                    Texture frame = arcadeTitle;
+                    if (titleFrame != null)
+                    {
+                        float progress = Mathf.Clamp01((Time.unscaledTime - titleConfirmedAt) / TitleTransitionSeconds);
+                        float flash = titleConfirmedAt < 0 ? 0 : Mathf.Sin(progress * Mathf.PI);
+                        titleEffects.SetFloat("_Clock", Time.unscaledTime);
+                        titleEffects.SetFloat("_PlayFlash", flash);
+                        RenderTexture previous = RenderTexture.active;
+                        Graphics.Blit(arcadeTitle, titleFrame, titleEffects, 0);
+                        RenderTexture.active = previous;
+                        frame = titleFrame;
+                    }
+                    GUI.DrawTexture(TitleArea, frame, ScaleMode.ScaleToFit);
+                }
+                if (Hit(PlayArea)) ConfirmTitle();
+                return;
+            }
+
+            if (titleReference != null) GUI.DrawTexture(TitleArea, titleReference, ScaleMode.ScaleToFit);
+            if (sharpLogo != null)
+            {
+                Fill(new Rect(0, 36, 1280, 517), new Color32(237, 237, 237, 255));
+                GUI.DrawTexture(new Rect(220, 123, 850, 332), sharpLogo, ScaleMode.ScaleToFit);
+                Fill(new Rect(0, 553, 1280, 34), Color.red);
+                Label(new Rect(842, 553, 411, 34), "PRESS ENTER", 21, Color.white, TextAnchor.MiddleRight);
+            }
+            if (Hit(TitleArea)) ConfirmTitle();
+        }
+
         private void OnGUI()
         {
             Matrix4x4 old = GUI.matrix;
@@ -239,37 +321,11 @@ namespace SmashPixel
             }
             else if (page == BattleMenuPage.Title)
             {
-                Fill(new Rect(0, 0, 1280, 720), Color.black);
-                if (titleReference != null) GUI.DrawTexture(new Rect(0, 0, 1280, 720), titleReference, ScaleMode.ScaleToFit);
-                if (sharpLogo != null)
-                {
-                    Fill(new Rect(0, 36, 1280, 517), new Color32(237, 237, 237, 255));
-                    GUI.DrawTexture(new Rect(220, 123, 850, 332), sharpLogo, ScaleMode.ScaleToFit);
-                    Label(new Rect(1128, 45, 115, 20), "Ver. 7.0.0", 14, Color.gray, TextAnchor.MiddleRight);
-                    Fill(new Rect(0, 553, 1280, 34), Color.red);
-                    Label(new Rect(842, 553, 411, 34), "P R E S S  A N Y  B U T T O N", 21, Color.white, TextAnchor.MiddleRight);
-                }
-                if (Hit(new Rect(0, 0, 1280, 720))) page = BattleMenuPage.Selection;
+                DrawTitle();
             }
             else
             {
-                Fill(new Rect(0, 0, 1280, 720), new Color32(13, 17, 22, 255));
-                if (selectionReference != null)
-                    Slice(new Rect(0, 0, 1280, 60), selectionReference, new Rect(10, 8, 486, 23));
-                Fill(new Rect(234, 7, 429, 42), Gold);
-                Label(new Rect(244, 7, 409, 42), selectedMode == OpponentMode.Utility ? "Solo Battle  ▾" : "Smash  •  2 Players  ▾", 25, Ink, TextAnchor.MiddleCenter);
-                if (Hit(new Rect(234, 7, 429, 42)))
-                    SelectMode(selectedMode == OpponentMode.Utility ? OpponentMode.Local : OpponentMode.Utility);
-                if (Hit(new Rect(0, 0, 108, 60))) page = BattleMenuPage.Title;
-                Label(new Rect(729, 12, 515, 32), "TAB  CHANGE MODE     •     ESC  BACK", 17, Color.white, TextAnchor.MiddleRight);
-                RosterTile(0, 312); RosterTile(1, 658);
-                if (Button(new Rect(930, 73, 320, 32), selectedInfiniteTime ? "TIME: ∞  [T]" : "TIME: 3 MIN  [T]", selectedInfiniteTime ? Gold : Paper, 17))
-                    SelectInfiniteTime(!selectedInfiniteTime);
-                Label(new Rect(30, 77, 1220, 26), "CHOOSE YOUR FIGHTER", 20, Color.white, TextAnchor.MiddleCenter);
-                Label(new Rect(30, 359, 1220, 30), "A / D: P1     •     ← / →: P2", 17, Color.white, TextAnchor.MiddleCenter);
-                if (Button(new Rect(310, 398, 660, 39), "READY TO FIGHT!   [ENTER]", Gold, 25)) StartBattle();
-                PlayerPanel(0); PlayerPanel(1);
-                Label(new Rect(25, 695, 1230, 23), "3 STOCKS  •  " + (selectedInfiniteTime ? "NO TIME LIMIT" : "3 MINUTES") + "     •     M: MOVE LIST", 15, Color.white, TextAnchor.MiddleCenter);
+                DrawSelection();
             }
             GUI.matrix = old;
             GUI.color = previous;

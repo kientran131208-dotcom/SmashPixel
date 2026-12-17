@@ -773,10 +773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10cf1465d5b4d4aa5866ca715334ab9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SmashPixel.Runtime::SmashPixel.BattleMenu
-  marioPortrait: {fileID: 2800000, guid: 8c11f11b8a21a4c8d907097da7932f6f, type: 3}
-  linkPortrait: {fileID: 2800000, guid: ce7ce7eb5db92489a8b721f414e89565, type: 3}
   titleReference: {fileID: 2800000, guid: 1dc89ec364cc3403087865a32ca2fb5a, type: 3}
-  selectionReference: {fileID: 2800000, guid: 0b7b39c04f44742f7bd2c4a94ba0f675, type: 3}
   sharpLogo: {fileID: 2800000, guid: f11c9aa1474b6469f978be16dac7fd48, type: 3}
   activeSlot: 0
   page: 0

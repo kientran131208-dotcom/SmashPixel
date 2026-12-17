@@ -742,3 +742,27 @@ chỉ vì đã có prototype combat.
 - README hướng dẫn mở bản app và mở repo từ Unity Hub, kèm liên kết tới bộ phím hiện hành.
 - Gói nội bộ `Builds/Source/SmashPixel-Unity-Assets-0.1.1.zip` cung cấp asset đã tạo và các file `.meta` để khôi phục tham chiếu Unity. Gói ZIP nằm ngoài repo công khai.
 - Đã cài gói lên bản clone sạch. Unity 6000.3.30f1 import thành công và chạy đạt 5/5 bài PlayMode được chọn, gồm bốn bài menu và một bài chống bắt lại sau ném.
+
+## Màn mở đầu arcade — 17/12/2026
+
+- Dùng mockup Super SmashPixel 1 ở trang mở đầu. Shader làm ánh lửa chuyển nhẹ trong số 1 và làm sáng chữ PLAY! trong 0,26 giây khi xác nhận.
+- Bấm PLAY!, Enter hoặc Space để xác nhận. Sau nhịp sáng, game mở màn chọn nhân vật và chế độ chơi.
+- Unity PlayMode đạt 5/5 bài `BattleMenuTests`, bao gồm kiểm tra màn chọn chỉ xuất hiện sau nhịp sáng. Kết quả tại `Artifacts/Unity/ArcadeTitleTests.xml`.
+
+## Độ nét và chuyển động lửa trên màn mở đầu — 17/12/2026
+
+- Import ảnh 1672 × 941 theo kích thước gốc, không nén và không tạo mipmap. Dùng đích render tuyến tính có độ chính xác cao và hiệu chỉnh truyền màu cho IMGUI.
+- Thay nhịp thay đổi độ sáng bằng luồng lửa cuộn bốc từ chân số 1; giới hạn hiệu ứng trong phần màu nóng của chữ số để giữ đường viền.
+- Kiểm tra hình ảnh bản thử macOS và chạy đạt 5/5 bài `BattleMenuTests`. Bản thử tại `Builds/TitleMotionFinal/SmashPixel.app`.
+
+## Chuyển động logo màn mở đầu — 17/12/2026
+
+- Logo và số 1 nhấp nhô theo chiều dọc với chu kỳ gần 3 giây. Lửa bám theo số 1, còn chữ PLAY! và vùng tương tác nằm ngoài vùng chuyển động.
+- Unity PlayMode đạt 5/5 bài `BattleMenuTests`. Bản macOS để thử tại `Builds/TitleBobPreview/SmashPixel.app`.
+
+## Menu chọn nhân vật và HUD arcade — 17/12/2026
+
+- Màn chọn dùng chân dung nền trắng, hai thẻ sprite có nhãn P1 / P2 / CPU và điều khiển chế độ, thời gian bằng chuột hoặc bàn phím.
+- HUD trong trận gom chân dung, tên, số mạng, phần trăm sát thương và thanh khiên vào thẻ gọn ở đáy màn hình. Số phần trăm vẫn đổi màu theo sát thương.
+- Nhóm kiểm tra HUD, menu và stock đạt 18/18 PlayMode. Loạt cân bằng sau khi thêm chống bắt liên hoàn chạy 64 trận Utility đổi slot, Mario thắng 33 và Link thắng 31.
+- Gói nội bộ `Builds/Source/SmashPixel-Unity-Assets-ArcadeUI.zip` bổ sung ảnh giao diện cùng metadata cho bản clone từ GitHub.

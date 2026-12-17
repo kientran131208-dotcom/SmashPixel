@@ -12,7 +12,8 @@ Dùng bản ZIP do nhóm dự án cung cấp. Không cần cài Unity để chơ
 - **Windows 64-bit** — Giải nén toàn bộ `SmashPixel-Windows.zip` rồi mở
   `SmashPixel.exe`. Giữ các file và thư mục đi kèm trong cùng thư mục với EXE.
 
-Ở màn hình chính, chọn nhân vật cho hai slot và chọn **2 Players** hoặc
+Trong bản giao diện mới, bấm **PLAY!**, **Enter** hoặc **Space** để mở màn chọn.
+Chọn nhân vật cho hai slot và chọn **2 Players** hoặc
 **Solo Battle** (Utility AI). Nhấn **Enter** để vào trận và **Esc** để quay lại màn hình chọn.
 Xem [hướng dẫn điều khiển](docs/CONTROLS.md).
 
@@ -24,9 +25,9 @@ Xem [hướng dẫn điều khiển](docs/CONTROLS.md).
    git clone https://github.com/kientran131208-dotcom/SmashPixel.git
    ```
 
-2. Lấy gói nội bộ `SmashPixel-Unity-Assets-0.1.1.zip` từ nhóm dự án. Giải nén
+2. Lấy gói nội bộ `SmashPixel-Unity-Assets-ArcadeUI.zip` từ nhóm dự án. Giải nén
    ngay vào thư mục repo vừa clone để `Assets/Art/Generated/` chứa sprite,
-   animation, scene nguồn và các file `.meta` đi kèm. Giữ các file `.meta`
+   animation, scene nguồn và các file `.meta` đi kèm. Gói cũng đặt ảnh cho màn mở đầu, màn chọn và HUD trong `Assets/Resources/`. Giữ các file `.meta`
    để Unity nối lại tham chiếu trong scene. Gói này được lưu tại
    `Builds/Source/` trên máy phát triển và nằm ngoài Git.
 3. Cài Unity Editor **6000.3.30f1** qua Unity Hub. Chọn **Add project from disk**
@@ -34,7 +35,8 @@ Xem [hướng dẫn điều khiển](docs/CONTROLS.md).
    Chờ Unity import asset và tải packages.
 4. Mở `Assets/Scenes/MainMenu.unity` rồi bấm **Play**. Bạn cũng có thể chọn
    **SmashPixel > Play Main Menu** để Unity dựng lại màn hình chính từ scene nguồn
-   trong gói asset trước khi chạy.
+   trong gói asset trước khi chạy. Dùng **Tab** để đổi chế độ và **T** để đổi giữa
+   3 phút và vô tận.
 
 Repo công khai chứa mã nguồn và cấu hình Unity. Gói asset nội bộ cần thiết để
 chạy đầy đủ menu và trận đấu với sprite hiện tại. Xem nguồn gốc và trạng thái

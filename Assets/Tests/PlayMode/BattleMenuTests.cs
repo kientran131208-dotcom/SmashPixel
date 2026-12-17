@@ -56,6 +56,24 @@ namespace SmashPixel.Tests
             Assert.IsFalse(modes.Select(OpponentMode.ReinforcementLearning));
             Assert.IsFalse(modes.Select(OpponentMode.Hybrid));
         }
+        [UnityTest] public IEnumerator ConfirmTitleWaitsForTheFlashBeforeShowingSelection()
+        {
+            yield return Load();
+            var menu = BattleMenu.Active;
+            menu.ConfirmTitle();
+            Assert.AreEqual(BattleMenuPage.Title, menu.Page);
+            yield return new WaitForSecondsRealtime(.1f);
+            Assert.AreEqual(BattleMenuPage.Title, menu.Page);
+            Assert.IsTrue(Fighters().All(f => f.RoundLocked));
+
+            float deadline = Time.unscaledTime + 1;
+            while (menu.Page == BattleMenuPage.Title && Time.unscaledTime < deadline)
+                yield return null;
+
+            Assert.AreEqual(BattleMenuPage.Selection, menu.Page);
+            Assert.IsTrue(Fighters().All(f => f.RoundLocked));
+        }
+
         [UnityTest] public IEnumerator SwappedCharactersKeepTheirMovesAndPlayerSlots()
         {
             yield return Load();

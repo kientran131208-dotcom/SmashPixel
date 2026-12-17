@@ -43,11 +43,8 @@ namespace SmashPixel.Editor
             RecoveryArenaBuilder.Apply();
             var match = UnityEngine.Object.FindFirstObjectByType<RoundController>();
             var menu = match.gameObject.AddComponent<BattleMenu>();
-            const string portraits = "Assets/Art/Generated/HealthCounter/";
-            menu.Configure(AssetDatabase.LoadAssetAtPath<Texture2D>(portraits + "MarioPortrait.png"),
-                AssetDatabase.LoadAssetAtPath<Texture2D>(portraits + "LinkPortrait.png"));
             const string references = "Assets/Art/Generated/MenuReferences/";
-            foreach (string file in new[] { "TitleScreen.png", "CharacterSelect.png", "UltimateLogoHD.png" })
+            foreach (string file in new[] { "TitleScreen.png", "UltimateLogoHD.png" })
             {
                 var importer = (TextureImporter)AssetImporter.GetAtPath(references + file);
                 importer.textureType = TextureImporterType.Default;
@@ -59,8 +56,7 @@ namespace SmashPixel.Editor
                 importer.SaveAndReimport();
             }
             menu.ConfigureSharpLogo(AssetDatabase.LoadAssetAtPath<Texture2D>(references + "UltimateLogoHD.png"));
-            menu.ConfigureReferences(AssetDatabase.LoadAssetAtPath<Texture2D>(references + "TitleScreen.png"),
-                AssetDatabase.LoadAssetAtPath<Texture2D>(references + "CharacterSelect.png"));
+            menu.ConfigureTitle(AssetDatabase.LoadAssetAtPath<Texture2D>(references + "TitleScreen.png"));
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
