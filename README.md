@@ -1,98 +1,54 @@
-## Bản chơi hiện tại
-
-Trong Unity chọn **SmashPixel > Play Main Menu**. Chọn Mario/Link cho P1 và P2,
-chọn **2 Players** hoặc **VS Utility AI**, rồi nhấn **Enter** để vào trận.
-**Esc** quay lại chọn nhân vật. RL/Hybrid tạm dừng.
-Hướng dẫn phím trong [docs/CASCADE_PLAYTEST.md](docs/CASCADE_PLAYTEST.md).
-
 # SmashPixel
 
-Prototype platform fighter HD-2D: nhân vật pixel art 2D trên Battlefield 3D,
-tham chiếu Super Smash Bros. Ultimate (2018).
+SmashPixel là game đối kháng sàn đấu 2D viết bằng Unity. Bản 0.1.1 có Mario và
+Link, chế độ hai người chơi tại máy và chế độ đấu với Utility AI.
 
-## Bắt đầu
+## Chơi bằng bản đóng gói
 
-Chạy từ thư mục `SmashPixel/`:
+Dùng bản ZIP do nhóm dự án cung cấp. Không cần cài Unity để chơi.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r Tools/SpritePipeline/requirements.txt
-.venv/bin/python Tools/check_environment.py
-.venv/bin/python Tools/SpritePipeline/make_placeholder.py
-.venv/bin/python Tools/SpritePipeline/build_sheet.py \
-  --input Assets/Art/Placeholders/idle \
-  --output Assets/Art/Generated/placeholder_idle \
-  --size 128 --fps 8
-```
+- **macOS (Apple Silicon hoặc Intel)** — Giải nén `SmashPixel.app.zip` rồi mở
+  `SmashPixel.app`.
+- **Windows 64-bit** — Giải nén toàn bộ `SmashPixel-Windows.zip` rồi mở
+  `SmashPixel.exe`. Giữ các file và thư mục đi kèm trong cùng thư mục với EXE.
 
-Placeholder chỉ là hình học để kiểm tra công cụ; chưa phải Mario/Link hay mẫu art
-đạt chất lượng. Thử `--size 96`, `128`, `192` với các thư mục output khác nhau.
-Pipeline không thay đổi kích thước frame đầu vào để tránh sai tỷ lệ nhân vật.
+Ở màn hình chính, chọn nhân vật cho hai slot và chọn **2 Players** hoặc
+**Solo Battle** (Utility AI). Nhấn **Enter** để vào trận và **Esc** để quay lại màn hình chọn.
+Xem [hướng dẫn điều khiển](docs/CONTROLS.md).
 
-## Render từ Blender
+## Mở source trong Unity
 
-Blender 4.5.16 LTS đã được cài tại `.local-tools/Blender.app` trên máy hiện tại.
-Để tái tạo mẫu 3D → pixel sprite ở cả ba canvas, chọn thư mục output mới:
+1. Clone repo.
 
-```sh
-.venv/bin/python Tools/run_visual_pipeline.py \
-  --output Assets/Art/Generated/blender_samples_take2
-```
+   ```sh
+   git clone https://github.com/kientran131208-dotcom/SmashPixel.git
+   ```
 
-Kết quả gồm frames RGBA, sprite sheets, metadata, render manifests và ảnh so sánh.
-Các fixture là hình học tự tạo; chưa phải mẫu Mario/Link để duyệt sản xuất.
-Xem `Tools/Blender/README.md` để biết quy ước camera, scale và pivot.
+2. Lấy gói nội bộ `SmashPixel-Unity-Assets-0.1.1.zip` từ nhóm dự án. Giải nén
+   ngay vào thư mục repo vừa clone để `Assets/Art/Generated/` chứa sprite,
+   animation, scene nguồn và các file `.meta` đi kèm. Giữ các file `.meta`
+   để Unity nối lại tham chiếu trong scene. Gói này được lưu tại
+   `Builds/Source/` trên máy phát triển và nằm ngoài Git.
+3. Cài Unity Editor **6000.3.30f1** qua Unity Hub. Chọn **Add project from disk**
+   và trỏ đến thư mục chứa `Assets/`, `Packages/` và `ProjectSettings/`.
+   Chờ Unity import asset và tải packages.
+4. Mở `Assets/Scenes/MainMenu.unity` rồi bấm **Play**. Bạn cũng có thể chọn
+   **SmashPixel > Play Main Menu** để Unity dựng lại màn hình chính từ scene nguồn
+   trong gói asset trước khi chạy.
 
-## Unity
+Repo công khai chứa mã nguồn và cấu hình Unity. Gói asset nội bộ cần thiết để
+chạy đầy đủ menu và trận đấu với sprite hiện tại. Xem nguồn gốc và trạng thái
+phân phối tại [danh mục asset](docs/ASSET_REGISTER.json).
 
-Unity Hub nằm tại `.local-tools/Unity Hub.app`; Unity CLI đi kèm ở
-`.local-tools/Unity Hub.app/Contents/Resources/unity`.
-Editor đang dùng là Unity 6.3 LTS `6000.3.30f1` Apple Silicon, cài chuẩn tại
-`/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app`.
-`Tools/setup_unity_project.py` đọc dữ liệu template Universal 3D có sẵn trong Editor,
-kiểm tra conflict trước khi copy vào workspace, chọn URP 17.3.0 từ package đi kèm
-Editor và thêm `com.unity.2d.sprite` 1.0.0. Script không chạy Unity Editor.
-Không tạo repo/cloud project hay commit tự động.
+## Kiểm thử và build
 
-```sh
-.venv/bin/python Tools/setup_unity_project.py
-```
-
-Unity đã đăng nhập và có giấy phép hoạt động. Compile, sprite import, render scene,
-3 Edit Mode tests và 2 Play Mode tests đã qua. Không thay đổi bảo vệ macOS.
-Scene `Assets/Scenes/HD2DPrototype.unity` dùng sprite mẫu có `.meta` được giữ trong
-`Assets/Art/Prototype/`, không phụ thuộc vào output render bị Git ignore.
-
-Mở scene rồi nhấn Play: P1 A/D + W, P2 Left/Right + Up. Đây là blockout kỹ thuật,
-chưa có combat hay art Mario/Link. Có thể mở bằng menu
-`SmashPixel > Prototype > Create or Open HD-2D Scene`.
-
-```sh
-.venv/bin/python Tools/validate_unity.py --mode phase
-.venv/bin/python Tools/validate_unity.py --mode editmode
-.venv/bin/python Tools/validate_unity.py --mode playmode
-```
-
-Đọc [MASTER_PLAN.md](MASTER_PLAN.md), [PROGRESS.md](PROGRESS.md) và
-[docs/ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md).
-Đã có `Packages/`, `ProjectSettings/` và scene mẫu từ Universal 3D URP template.
-Đã kiểm chứng trong Editor và Play Mode; xem `PROGRESS.md` và `docs/PHASE_02_FOUNDATION.md`.
-
-## Cấu trúc
-
-```text
-SmashPixel/
-├── AGENTS.md
-├── MASTER_PLAN.md
-├── PROGRESS.md
-├── References/
-├── Tools/
-│   ├── Blender/
-│   └── SpritePipeline/
-├── docs/
-└── Assets/
-```
-
-Ảnh trong `References/` do Project Owner cung cấp, dùng làm tham chiếu thị giác.
-Không coi việc cung cấp ảnh là bằng chứng về quyền phân phối model, texture,
-animation hay các tài nguyên Nintendo.
+- Trong Unity mở **Window > General > Test Runner**, chọn **PlayMode**.
+  `BattleMenuTests` kiểm tra chế độ chơi và đổi slot.
+  `UpThrowPreventsImmediateRegrabButAllowsNormalHitsForBothFighters` kiểm tra
+  chống vòng lặp bắt sau ném.
+- Xem [hướng dẫn build Windows](docs/WINDOWS_BUILD.md) và
+  [ghi chú tiến độ và cân bằng](PROGRESS.md).
+- Công cụ tạo sprite nằm trong [Tools/SpritePipeline](Tools/SpritePipeline/README.md).
+- Xem [cài đặt môi trường phát triển](docs/ENVIRONMENT_SETUP.md) và
+  [quy ước render Blender](Tools/Blender/README.md) khi làm việc với pipeline
+  nguyên mẫu.

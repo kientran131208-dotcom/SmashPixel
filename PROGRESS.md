@@ -730,3 +730,15 @@ chỉ vì đã có prototype combat.
 
 - Áp dụng 1,1 giây chống bị bắt lại cho Mario và Link sau khi bị ném hoặc được thả. Kiểm tra ở TryCapture để áp dụng cho cả bắt thường, móc xích và Star Spin. Đòn gây sát thương vẫn có thể trúng. Reset khi bắt đầu trận hoặc hồi sinh.
 - Utility AI bỏ qua grab trong khoảng bảo vệ. Bài PlayMode bao phủ chuỗi ném lên, thử bắt lại ngay, đánh nối hợp lệ, bắt lại khi hết bảo vệ và reset trạng thái trên cả hai nhân vật. Bài này đạt sau khi chỉnh mốc đợi tính từ thời điểm thực sự bị ném. Năm bài kiểm tra grab và bot liên quan cũng đã đạt trong lượt trước.
+
+## Build 0.1.1 — 11/12/2026
+
+- Build macOS Universal (arm64 và Intel) và Windows x86-64 từ mã cân bằng mới có chống chain grab. Đã thay gói trong Builds/macOS và Builds/Windows.
+- macOS xác nhận version 0.1.1, chữ ký bundle hợp lệ, mở app vào được trận. Windows xác nhận đúng PE x86-64 cùng dữ liệu game, Mono và DLL. Cả hai ZIP vượt qua kiểm tra toàn vẹn. Chưa chạy EXE trực tiếp trên Windows.
+- Source đã push vào codex/github-backup trên GitHub tại commit 9c1f6d2f3d58aff02faed2b6da303cbf78e66b25. Log build nằm trong Artifacts/Unity.
+
+## Khôi phục project từ GitHub — 17/12/2026
+
+- README hướng dẫn mở bản app và mở repo từ Unity Hub, kèm liên kết tới bộ phím hiện hành.
+- Gói nội bộ `Builds/Source/SmashPixel-Unity-Assets-0.1.1.zip` cung cấp asset đã tạo và các file `.meta` để khôi phục tham chiếu Unity. Gói ZIP nằm ngoài repo công khai.
+- Đã cài gói lên bản clone sạch. Unity 6000.3.30f1 import thành công và chạy đạt 5/5 bài PlayMode được chọn, gồm bốn bài menu và một bài chống bắt lại sau ném.
